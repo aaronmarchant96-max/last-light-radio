@@ -12,7 +12,7 @@ Ruby Mercer is the daylight heart of Last Light Radio. Cheerful, quick-witted, a
 
 ### Shared Character Invariants (`AUTHOR-APPROVED DIRECTION`)
 
-- **Role**: Daytime presenter of Last Light Radio; co-founder of the station household with Kit.
+- **Role**: Co-founder of Last Light Radio and daytime co-host with Kit.
 - **Register and Temperament**: Cheerful, witty, observant, warm, grounded in everyday routine and married-couple banter during shift handovers.
 - **Family**: Wife to Kit Mercer; mother to adult son Len Mercer.
 - **Age**: Suggested age 55 (`WORKING DRAFT` -- exact age is not locked).
@@ -30,12 +30,54 @@ Ruby Mercer is the daylight heart of Last Light Radio. Cheerful, quick-witted, a
 
 #### B. Fallout Adaptation (*Fallout: Tale of Two Wastelands* Mod)
 
+#### Before the radio
+
+Ruby grew up in a tribe where desperate people sometimes did terrible things to survive. They were also her family, her childhood friends and the people who taught her their traditions. She wanted them to change. She never wanted them gone.
+
+She left to seek out the Followers of the Apocalypse, hoping to undo some of the harm she'd seen. When she learned how badly the New California Republic needed medics, she enlisted.
+
+Her mother and other family were still living with the tribe when the Republic destroyed it. Her mother died in the attack. By the time Ruby understood how much she'd loved belonging to that imperfect community, there was no home to go back to. In the army she felt like a number on a logistics sheet. She walked away from the uniform and took a new name.
+
+When Kit found her, Ruby was still walking down the road, near death and in complete shock. It took her two days to speak again. Kit stayed with her. He never asked what had happened. He was the only person who knew silence better than she did.
+
+After two days of silence, Ruby spoke her first words to Kit.
+
+> "How do you like your coffee, sweetheart?"
+
+When she recovered, Ruby simply stayed. She fit in as though she'd been travelling with the crew for decades. Soon she and Kit left together to start Rubicon Trading Company, their own small caravan business.
+
+Years passed before Ruby chose to tell Kit part of her story. Even now, he doesn't know all of it. He has never asked her to fill in the gaps. He's happy to see her happy.
+
+Ruby keeps her service off the air. Let the player see what belonging means to her in the biscuits she makes and the welcome she gives an unexpected visitor.
+
+The [working chronology](../docs/evidence/kit-route.md#rubys-first-patrol) leaves the tribe, location and circumstances of their meeting open.
+
+#### A home for Len
+
+Ruby had always wanted children and a settled home where she could look after them. She seldom brought it up herself, but she spoke freely about it when the subject came up. She couldn't have biological children for medical reasons. She never discussed the cause.
+
+Kit and Ruby married. During their caravan years they [adopted four-year-old Len](len-mercer.md#how-len-joined-the-family).
+
+When Kit came running back to the caravan with Len, Ruby recognized the look of shock on the little boy's face. She knew how it felt. She'd been in that same state when Kit found her on the road. She took Len into her arms without a question. They bonded instantly. She loved him with all her heart from the start.
+
+After they found Len, Ruby and Kit wanted to cut all ties with the Legion. Dale Barton refused. The Legion paid well, he said, and the roads were safer.
+
+While Kit and Dale were still at odds, Ruby saw a way forward. Dale was a good kid. What right did they have to ask him to risk his life for a choice they'd made? He could run Rubicon. The old lighthouse in Point Lookout still stood empty. Kit had spent years telling her how he'd turn it into a radio tower. She could picture raising Len there.
+
+That was when she took Kit aside and suggested they give Dale the business and go fix up the lighthouse.
+
+#### Station and quest
+
+- **Fallout voice direction**. Ruby (she/her) has a strong Southern twang reminiscent of Tennessee or Alabama. Her quick wit comes through in the timing of her replies. The accent leaves birthplace open.
+
 - **Ontological Status (`AUTHOR-APPROVED DIRECTION`)**: Real, living human broadcaster and homestead resident alongside Kit. Do not import the imaginary-Ruby twist from the graphic novel into the mod.
-- **Voice and Hosting Status (`WORKING DRAFT`)**: Ruby's new synthesized voice and full daytime hosting implementation are planned, not yet implemented in the reported snapshot.
+- **Daytime show** Ruby and Kit share the microphone. Kit takes *After Midnight* alone.
 - **Quest Arc (`WORKING DRAFT` -- Preferred Darker Option)**:
-  - Grief-stricken after Len left to scavenge and never returned, Ruby discovers a feral ghoul and convinces herself it is Len despite the absence of proof.
+  - Ruby knew what could happen on the road. She opposed Len's ferry trip. Kit gave him permission anyway. Len was due home in two days. At the end of the fourth day Ruby broke down. The silence she and Kit had shared so easily had become unbearable.
+  - While Kit spent the fourth night getting the transmitter working, Ruby was waiting for Len. On the fifth morning she became the first voice on Last Light Radio with a plea for her son.
+  - When she and Kit found a feral ghoul carrying the clicker Len used for Morse code, Ruby immediately believed she had found her son. The ghoul never sounds the clicker. Kit knows what that silence means, but he keeps it to himself.
   - Caring for the captive creature in the homestead basement restores her cheerfulness, causing her innocent on-air remarks about looking after Len at home to turn deeply unsettling once a visitor sees the basement.
-  - Turns hostile alongside Kit if the player kills the ghoul without consent; participates in the proposed final live farewell duet if the player confronts the couple and Kit puts the creature to rest.
+  - Ruby turns hostile alongside Kit if the player kills the ghoul without consent. In the confrontation branch, Kit tells Ruby the truth and puts the ghoul down himself. Last Light Radio continues broadcasting. There is no farewell.
 
 ---
 

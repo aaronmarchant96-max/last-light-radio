@@ -26,9 +26,9 @@ Mod development breaks down when planned ideas, untested installations, and play
 | **Kit Mercer Synthesized Voice** | `INSTALLED / PARTIALLY VERIFIED` | External `station-guide.md` confirms ElevenLabs voice `Wyatt` (`0.86` speed on *After Midnight*). Redistribution/tier review pending ([`../music/RIGHTS.md`](../music/RIGHTS.md)). |
 | **Schedule Switching (`00:00` - `06:00`)** | `INSTALLED / UNVERIFIED` | Polls `GameHour` every 5 seconds (`ApplyEdition.txt` / `play.py`); mocked clock tested, natural midnight/06:00 crossover and fast-travel durability still unverified. |
 | **Automatic Reputation Recognition** | `WORKING DRAFT` (Unfinished) | Public reputation feed not yet connected (`station-guide.md` notes modest recognition fallback). |
-| **Ruby Mercer Voice & Daytime Hosting** | `PLANNED` (Not Implemented) | Ruby's updated voice synthesis and dedicated daytime hosting lines are planned, not yet built. |
-| **Mercer Homestead Cell & NPCs** | `WORKING DRAFT` (Proposed) | Recommended isolated Capital Wasteland farmhouse away from major settlements; exact worldspace cell undecided pending TTW settlement/encounter mod compatibility audit. |
-| **Homestead Basement Quest** | `WORKING DRAFT` (Drafted) | Permanent ghoul ambiguity rule (`AUTHOR-APPROVED DIRECTION`) and four-way dynamic non-essential survival recommendation (`WORKING DRAFT`) specified in [`quests/homestead-basement-quest-draft.md`](quests/homestead-basement-quest-draft.md); pending final author lock. |
+| **Daytime hosting** | `AUTHOR-APPROVED DIRECTION` | Kit and Ruby co-host. Kit hosts *After Midnight* alone. This describes the writing brief, independent of the recorded audio inventory. |
+| **Mercer Homestead Cell & NPCs** | `WORKING DRAFT` | [Point Lookout lighthouse](homestead/last-light-island.md) proposed. Landing site and playable layout remain open. |
+| **Homestead Basement Quest** | `WORKING DRAFT` (Drafted) | Len's remains and the silent ghoul (Ruling 020) (`AUTHOR-APPROVED DIRECTION`) and four-way dynamic non-essential survival recommendation (`WORKING DRAFT`) specified in [`quests/homestead-basement-quest-draft.md`](quests/homestead-basement-quest-draft.md); pending final author lock. |
 
 ---
 

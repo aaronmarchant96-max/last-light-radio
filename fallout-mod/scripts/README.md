@@ -13,7 +13,7 @@ This directory tracks plain-text script specifications and GECK/xNVSE source log
 - **Inputs**: Broadcast timing rules ([`../../radio/PROGRAMMING.md`](../../radio/PROGRAMMING.md)) and quest state machines ([`../quests/README.md`](../quests/README.md)).
 - **Steps**:
   1. Import and audit the plain-text source of the reported `00:00` to `06:00` (*After Midnight*) and `06:00` to `00:00` (Daytime) switching controller once verified from the external game environment.
-  2. Specify deterministic state logic for unfinished automatic reputation recognition (`WORKING DRAFT`) and permanent station shutdown if the player triggers the confrontation ending.
+  2. Releasing the ghoul ends broadcasting permanently, regardless of who survives. Only on this branch, if Kit survives and chooses to say goodbye, he may deliver one final broadcast. Confronting Kit keeps the station on air. Never schedule a farewell for confrontation.
   3. Record in-game verification steps across midnight and 06:00 save/wait/fast-travel edge cases.
 - **Outputs**: Versioned plain-text script files and test protocols.
 - **Guarantees**: Compiled binary plugins (`.esp`, `.esm`) and game saves remain excluded from Git via [`.gitignore`](../../.gitignore).

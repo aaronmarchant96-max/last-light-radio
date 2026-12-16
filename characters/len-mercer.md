@@ -1,10 +1,10 @@
 # Character Profile: Len Mercer
 
-Status: `AUTHOR-APPROVED DIRECTION` (narrative ambiguity rules); `WORKING DRAFT` (Fallout basement quest mechanics)
+Status: `AUTHOR-APPROVED DIRECTION` (separate outcomes for the book and game); `WORKING DRAFT` (Fallout basement quest mechanics)
 
 ## 1. Value
 
-Len Mercer is Kit and Ruby's adult son -- the reason the porch light stays on and the reason Last Light Radio exists. Whether spoken of warmly over morning coffee or invoked in late-night dedications, Len represents the unresolved loss at the center of the Mercer home. In both continuities, the power of his character comes from uncertainty: neither the reader nor the family receives a clean, comforting answer about what became of him.
+Len Mercer is Kit and Ruby's adult son -- the reason the porch light stays on. Whether spoken of warmly over morning coffee or invoked in late-night dedications, Len represents the unresolved loss at the center of the Mercer home.
 
 ---
 
@@ -27,11 +27,39 @@ Len Mercer is Kit and Ruby's adult son -- the reason the porch light stays on an
 
 #### B. Fallout Adaptation (*Fallout: Tale of Two Wastelands* Mod)
 
+#### How Len joined the family
+
+Kit and Ruby ran Rubicon Trading Company, a small family caravan business. They could afford a few guards. One day their route took them through a town Caesar's Legion had just destroyed.
+
+Kit found four-year-old Len sitting beside his crucified mother. With what breath she had left, she begged Kit to take her little boy before the patrol came back.
+
+Kit looked her in the eye and nodded. He scooped Len up and ran. By the time he reached the caravan he was already calling for the guards to get moving.
+
+Ruby recognized the shock on Len's face and took him into her arms without asking a single question. They bonded instantly. She loved him with all her heart from that moment on.
+
+Kit kept the promise he made with that nod for the rest of his life. He and Ruby raised Len as their son. Giving him a home was the reason they decided to restore the lighthouse.
+
+The [date and location](../docs/evidence/kit-route.md#lens-rescue) remain open.
+
+#### Communication
+
+Len never spoke again after the rescue. He discovered Morse code by watching Kit and tapping a pen to copy him. The family later acquired a baseball pitch counter. It became the clicker Len carried to communicate in Morse code.
+
+#### Growing up on the island
+
+Len collects pre-war maps, nautical charts and ferry schedules. He loves tracing old shipping routes and learning about the communities the ferries once connected. He grows up reading maps of distant places and listening to Kit and Ruby recount their adventures. He loves boats, especially ferries, and longs to travel. Ruby won't let him leave the island. The cultists terrify him.
+
+He enjoys hunting and loves dogs. He has tamed some of the wild dogs on the island.
+
+[Len at the lighthouse](len-childhood.md) explores these interests in draft scenes.
+
+#### Adult life
+
 - **Active Quest Concept (`WORKING DRAFT` -- Preferred Darker Option)**:
-  1. Len left the Mercer homestead to scavenge for food and radio parts and never came back. Kit and Ruby built Last Light Radio hoping their signal would guide him home.
-  2. Ruby later found a feral ghoul, brought it back to the homestead basement, and believes it is Len despite having no proof. Kit doubts the creature is their son but preserves Ruby's belief.
+  1. With Kit's permission and against Ruby's wishes, Len took the ferry to trade for supplies. Kit told him to stick to familiar places and return within two days. Len explored a house close to the docks but beyond earshot of his clicker. By the end of day four Ruby broke down. Kit spent the fourth night getting the transmitter working. Ruby made the first broadcast on the fifth morning, a plea for Len. The Mercers never received a reply about Len.
+  2. Kit and Ruby found a feral ghoul in an abandoned house. The ghoul had killed Len there during his detour and picked up his clicker. Ruby immediately believed it was Len. Kit knew from its complete silence that it wasn't. They brought the ghoul home to the basement.
   3. Casual radio mentions of caring for Len at home take on disturbing weight once the player visits the homestead.
-  4. Even upon confrontation and resolution, no definitive forensic proof confirms the feral ghoul was Len.
+  4. The player can later return to the abandoned house and find Len's skeleton (Ruling 020).
 - **Archived Alternative (`HISTORICAL OPTION` -- Excluded from Active Drafts)**:
   - An earlier missing-son investigation concept (where Len was captured, enslaved, escaped, and died returning home) is preserved strictly as provenance in [`../archive/fallout-quest-missing-son-investigation.md`](../archive/fallout-quest-missing-son-investigation.md) and must never be merged with the basement feral-ghoul storyline.
 

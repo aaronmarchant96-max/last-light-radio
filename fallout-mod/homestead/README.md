@@ -12,8 +12,8 @@ The Mercer homestead is where the player steps inside the warm voices heard on L
 
 - **Inputs**: Quest requirements ([`../quests/README.md`](../quests/README.md)) and character profiles ([`../../characters/`](../../characters/kit-mercer.md)).
 - **Steps**:
-  1. **Worldspace Selection (`WORKING DRAFT` recommendation)**: Candidate setting is an isolated farmhouse in the **Capital Wasteland**, positioned away from major settlements. Keep the exact exterior cell undecided until compatibility against installed *Tale of Two Wastelands* settlement and encounter mods is audited.
-  2. Document interior zones: upstairs living quarters and functioning broadcast room (reflecting Kit and Ruby's married warmth and reactive exterior porch light) contrasted with the secured basement holding the captive feral ghoul whose true identity remains permanently ambiguous (`AUTHOR-APPROVED DIRECTION`).
+  1. Use the [lighthouse plan](last-light-island.md) for the family home. Check the mainland landing against the active load order.
+  2. Document interior zones: upstairs living quarters and functioning broadcast room (reflecting Kit and Ruby's married warmth and reactive exterior porch light) contrasted with the secured basement holding the captive feral ghoul that picked up Len's clicker and remains completely silent (`AUTHOR-APPROVED DIRECTION`).
   3. Specify navmesh, door lock tiers, non-essential combat flags for the dynamic survival release encounter (`WORKING DRAFT`), and reactive porch-light enable/disable states before building cells in the editor.
 - **Outputs**: Cell design documents and asset dependency checklists.
 - **Guarantees**: Distinguishes the functioning mod homestead from the ruined, disconnected farmhouse of the graphic novel ([`../../graphic-novel/CANON.md`](../../graphic-novel/CANON.md)).

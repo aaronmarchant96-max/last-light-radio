@@ -25,10 +25,10 @@ Rule of promotion: No automated agent or draft document may silently promote a s
 
 The following core elements belong to Last Light Radio as a whole:
 
-1. **Station Name and Slogan**: Last Light Radio -- *"A little light in the darkness."*
+1. **Station Name and Slogan**: Last Light Radio -- *"Your companion through the darkest of nights."*
 2. **Core Family Triad**:
-   - **Kit Mercer**: Older nighttime voice; reflective, dryly funny, gentle companion through the dark hours.
-   - **Ruby Mercer**: Kit's wife; warm, witty, cheerful daytime presence.
+   - **Kit Mercer**: Daytime co-host and sole host of *After Midnight*; reflective, dryly funny, gentle companion through the dark hours.
+   - **Ruby Mercer**: Kit's wife; warm, witty, cheerful daytime co-host.
    - **Len Mercer**: Their adult son, whose absence or uncertain fate anchors the emotional weight of the household.
 3. **Emotional Contrast**: Daytime warmth, domestic routine, and married familiarity contrasted against nighttime isolation, memory, and quiet dread.
 4. **Musical Identity**: Original nostalgic, haunting acoustic and Americana-inflected songs cataloged in [`music/TRACK_MANIFEST.md`](music/TRACK_MANIFEST.md).
@@ -42,7 +42,7 @@ The following core elements belong to Last Light Radio as a whole:
 | Broadcast reality | Broken, disconnected ham radio; zero signal reaches any listener during the story | Functioning broadcast station receivable across the wasteland (`UNVERIFIED` in-game test state) |
 | Ruby Mercer's status | Once real, now part of Kit's imagined domestic perception; her chair is physically empty | Can appear as a real, living character alongside Kit at their homestead |
 | Kit Mercer's condition | Severely malnourished, weathered survivor filtering a ruined house through trauma | Living older broadcaster running a functioning station with Ruby |
-| Len Mercer's fate | Uncertain; basement may hold remains or an unidentified creature, never conclusively identified as Len | Left to scavenge and went missing; preferred `WORKING DRAFT` quest centers on a captive feral ghoul Ruby believes is Len |
+| Len Mercer's fate | Uncertain; basement may hold remains or an unidentified creature, never conclusively identified as Len | The player can find Len's skeleton in the abandoned house where the Mercers found the ghoul carrying his clicker (Ruling 020) |
 | World catastrophe | Never explained; fate of wider humanity is never definitively established | Established post-war nuclear wasteland timeline of the host game |
 
 ### Cross-Contamination Prohibitions (`AUTHOR-APPROVED DIRECTION`)

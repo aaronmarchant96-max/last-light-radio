@@ -1,17 +1,24 @@
 # Last Light Radio
 
-> "A little light in the darkness."
+> "Your companion through the darkest of nights."
 
 ## 1. Value
 
-Last Light Radio is an independent creative project by Aaron Marchant centered on an older married couple, Kit and Ruby Mercer, their missing adult son Len, and a rural radio station that offers warmth to lonely travellers in the dark.
+Kit and Ruby Mercer put an old lighthouse transmitter to work when their son Len went missing. No one called with news of Len. Instead, listeners asked the Mercers to help find their own loved ones. Those requests kept Last Light Radio on the air.
 
-This repository keeps two separate versions of that story organized without mixing their truths:
+### Read the family story
 
-1. An original standalone psychological horror graphic novel, *The Light Never Went Out*, where the comforting broadcast and domestic routine exist inside one surviving man's fractured perception.
-2. A playable radio station and narrative quest adaptation for a post-apocalyptic role-playing game world, where the station actually transmits across the wastes and the couple can be met in person.
+Start with [The Mercers of Last Light Radio](fallout-mod/mercers.md). It includes story spoilers. The [broadcast guide](radio/PROGRAMMING.md) introduces the hosts and their shows. The [family decisions](RULINGS.md) distinguish established events from drafts.
 
-Keeping both versions in one structured workspace lets the author develop shared character voices, original songs, and radio programming while preventing game mechanics from diluting the standalone book or book twists from overwriting the playable station.
+| Explore | Reading |
+|---|---|
+| The family | [Kit](characters/kit-mercer.md), [Ruby](characters/ruby-mercer.md), [Len](characters/len-mercer.md) and [childhood scenes](characters/len-childhood.md) |
+| Their home | [Last Light Island](fallout-mod/homestead/last-light-island.md) and [the basement quest](fallout-mod/quests/homestead-basement-quest-draft.md) |
+| Frank on the radio | [A Good Time](fallout-mod/dialogue/frank-a-good-time.md), [Steve](fallout-mod/dialogue/frank-and-steve.md) and [the song titles](fallout-mod/dialogue/frank-song-titles.md) |
+| Frank's story | [A Good Time (Not a Long Time)](fallout-mod/quests/frank-doyle.md), [his last recording](fallout-mod/dialogue/frank-the-last-request.md) and [his belongings](fallout-mod/quests/frank-keepsakes.md) |
+| Music and news | [Track catalog](music/TRACK_MANIFEST.md) and [newsroom](radio/newsroom/README.md) |
+
+Aaron Marchant's [Fallout adaptation](fallout-mod/CANON.md) and [graphic novel](graphic-novel/PITCH.md) tell separate stories. This repository contains writing, plans and testable scheduling code. The island and quests are still in development. No game installer or audio is included.
 
 Rights notice: All original text, characters, lyrics, music concepts, and narrative designs are proprietary to Aaron Marchant. No open-source license is granted. Third-party trademarks and game frameworks remain the property of their respective owners.
 
@@ -39,7 +46,7 @@ Shared thematic DNA lives at the root of this repository, while facts that hold 
   - The graphic novel's broken-radio and imagined-spouse truth is never automatically imported into the playable game station.
   - Superseded quest concepts remain archived in [`archive/`](archive/README.md) and are never merged into active drafts.
 - **Limits**:
-  - This repository holds text specifications, manifests, and approved documentation only.
+  - This repository holds text specifications, manifests, documentation and source code for offline tests.
   - Secrets, credentials, game binaries, save files, and unapproved audio or image binaries are excluded by [`.gitignore`](.gitignore).
   - Large audio masters and approved artwork binaries must reside in approved external storage or quota-checked large-file tracking after human sign-off and rights verification.
 
