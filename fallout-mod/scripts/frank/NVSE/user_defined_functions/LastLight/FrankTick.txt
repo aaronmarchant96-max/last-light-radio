@@ -1,0 +1,33 @@
+ref rQuest
+int iDead
+int iToken
+int iHeard
+string_var sReceipt
+begin function {}
+    let rQuest := GetFormFromMod "Fallout3.esm" "014EA5"
+    let iToken := Player.AuxVarGetFlt "*LLRFrankLoad"
+    if eval rQuest && iToken > 0
+        let iDead := Player.AuxVarGetFlt "_LLRFrankLost"
+        if iDead == 0
+            if eval (GetStage rQuest) > 0 || (GetQuestCompleted rQuest) || (GetObjectiveDisplayed rQuest 5) || (GetObjectiveCompleted rQuest 5)
+                let iDead := 1
+            elseif eval (GetObjectiveDisplayed rQuest 10) || (GetObjectiveCompleted rQuest 10) || (GetObjectiveDisplayed rQuest 20)
+                let iDead := 1
+            endif
+            if iDead == 1
+                Player.AuxVarSetFlt "_LLRFrankLost" 1
+            endif
+        endif
+        let iHeard := Player.AuxVarGetFlt "_LLRFrankHeard"
+        if eval iHeard == 0 && (FileExists "NVSE\Plugins\LastLightFrankHeard.txt")
+            let sReceipt := ReadStringFromFile "Data\NVSE\Plugins\LastLightFrankHeard.txt" 1 1
+            if eval (ToNumber sReceipt) == iToken
+                Player.AuxVarSetFlt "_LLRFrankHeard" 1
+                let iHeard := 1
+            endif
+            sv_Destruct sReceipt
+        endif
+        WriteStringToFile "LastLightFrank.txt" 0 "%.0f %g %g %.6f" iToken iDead iHeard GameDaysPassed
+    endif
+    CallAfterSeconds 1.0 (CompileScript "LastLight/FrankTick.txt") 1
+end

@@ -23,6 +23,8 @@ This directory tracks plain-text script specifications and GECK/xNVSE source log
 
 ## 3. Evidence
 
+[Frank radio installation, tests and verification limits](../../docs/evidence/frank-radio.md)
+
 Reported baseline script status is logged in:
 
 - [`../STATUS.md`](../STATUS.md)

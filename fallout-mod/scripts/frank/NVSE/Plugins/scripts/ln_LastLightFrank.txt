@@ -1,0 +1,5 @@
+; One temporary token per game load keeps old acknowledgements out of new saves.
+if IsModLoaded "CustomPipboyRadio.esm"
+    Player.AuxVarSetFlt "*LLRFrankLoad" (Floor (Rand 1000000 9999999))
+    CallAfterSeconds 2.0 (CompileScript "LastLight/FrankTick.txt") 0
+endif

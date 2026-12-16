@@ -1,0 +1,64 @@
+--- a/director.py
++++ b/director.py
+@@ -12,6 +12,7 @@
+ import wave
+
+ import play
++import frank_radio
+
+ ROOT = Path(__file__).resolve().parent
+ HISTORY = ROOT / 'rotation.json'
+@@ -117,6 +118,8 @@
+         return False
+     if last is not None and (clip['days']=='once' or (clip['days']>0 and clock-last < 24*clip['days'])):
+         return False
++    if 'frank' in clip:
++        return ctx.get('_frank_live') is True
+     if not clip['needs']:
+         return True
+     return (ctx.get('verified') is True and ctx.get('from_hour',math.inf) <= clock
+@@ -153,6 +156,7 @@
+         banned = s['songs'][-min(12,max(1,len(ids)-2)):]
+         ids = [i for i in ids if pool[i]['title'] not in banned] or ids
+     elif kind=='couple':
++        ids=frank_radio.candidates(ids,pool,s)
+         # Prefer unseen conversations. Once exhausted, mix up the least recent half.
+         ids.sort(key=lambda i:s['aired'].get(i,-1))
+         ids=[i for i in ids if i not in s['aired']] or ids[:max(1,len(ids)//2)]
+@@ -170,6 +174,7 @@
+         if key=='0':
+             s['couple_left']=max(0,left-1)
+     elif kind=='couple':
++        s['frank_gap']=2 if 'frank' in pool[i] else max(0,s.get('frank_gap',0)-1)
+         s['couple_left']=rng.randint(4,7)
+         if pool[i].get('family'):
+             s['family_last']=clock
+@@ -206,6 +211,11 @@
+         c=clips[s['now']]
+         s['offset']=min(s['offset']+c.get('lead',0),c['length']-.01)
+         s['kit31']=True
++    if str(s.get('now')).startswith('frank-'):
++        s['now']=None
++        s['offset']=0
++        if s.get('version')==2:
++            return s
+     if s['version']!=2 or not 0<=s['offset']<clips[s['now']]['length']:
+         raise ValueError('Invalid rotation')
+     return s
+@@ -235,6 +245,8 @@
+
+ def run():
+     clips=catalogue()
++    frank_radio.register(clips,ROOT/'Frank')
++    listener=frank_radio.Listener(play.state.parent)
+     s=restore(clips)
+     player=active=previous=None
+     last=written=travel_until=checked=0
+@@ -290,6 +302,7 @@
+             if now-checked>=2 or not checked:
+                 ctx=context()
+                 checked=now
++            ctx['_frank_live']=listener.poll(s,clips,clock,player,active,tuned)
+             advance(s,clips,clock,ctx,elapsed)
+             target=s['serial'] if tuned else None
+             if target!=active:
