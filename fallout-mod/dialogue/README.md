@@ -10,10 +10,10 @@ This directory stores in-person conversation trees for Kit and Ruby Mercer at th
 
 ## 2. Mechanism
 
-- **Inputs**: Character voice invariants ([`../../characters/kit-mercer.md`](../../characters/kit-mercer.md), [`../../characters/ruby-mercer.md`](../../characters/ruby-mercer.md)) and quest branches ([`../quests/README.md`](../quests/README.md)).
+- **Inputs**: [Player Voice Writing Standard](player-voice.md), character voice invariants ([`../../characters/kit-mercer.md`](../../characters/kit-mercer.md), [`../../characters/ruby-mercer.md`](../../characters/ruby-mercer.md)), and quest branches ([`../quests/README.md`](../quests/README.md)).
 - **Steps**:
   1. Draft topic trees in plain UTF-8 Markdown labeled `WORKING DRAFT`.
-  2. Maintain subtle tonal continuity between Ruby and Kit's cheerful/reflective radio personas and their guarded domestic behavior before and after the player discovers the basement.
+  2. Let the hosts ask about Len. Gate responses on what the player has reported.
   3. Require explicit human review before sending any approved line to voice synthesis ([`../../integrations/elevenlabs/README.md`](../../integrations/elevenlabs/README.md)).
 - **Outputs**: Structured dialogue scripts mapping conditions, player prompts, NPC responses, and disposition transitions.
 - **Guarantees**: Draft dialogue lines are never promoted to final canon or dispatched for paid voice generation without Aaron Marchant's sign-off.

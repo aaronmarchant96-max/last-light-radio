@@ -1,0 +1,40 @@
+--- a/RadioDominion/LastLight/director.py
++++ b/RadioDominion/LastLight/director.py
+@@ -39,7 +39,7 @@
+ CADENCE = {'ident':(15,25),'feature':(8,16),'news':(20,35)}
+ 
+ # Keep the original masters and Kit overlay intact for archival playback.
+-RETIRED = {'0-30', '1-7'}  # Under Forgiving Skies, daytime intro included
++RETIRED = {'0-30', '1-7', '0-12'}  # Under Forgiving Skies and My Atomic Sweetheart
+ 
+ def catalogue():
+     clips = {}
+--- a/RadioDominion/LastLight/test_director.py
++++ b/RadioDominion/LastLight/test_director.py
+@@ -7,10 +7,10 @@
+ import director as d
+ 
+ clips=d.catalogue()
+-assert len(clips)==168
++assert len(clips)==167
+ assert not any(c['title']=='Under Forgiving Skies' for c in clips.values())
+-assert clips['0-12']['title']=='My Atomic Sweetheart'
+-for retired in ('0-30','1-7'):
++assert all(c['title'] != 'My Atomic Sweetheart' for c in clips.values())
++for retired in ('0-30','1-7','0-12'):
+     assert retired not in clips
+     with tempfile.TemporaryDirectory() as folder:
+         path=Path(folder)/'old.json'
+@@ -177,9 +177,9 @@
+             if ads:
+                 assert 4<=len(songs)-ads[-1][0]<=8 and c['title']!=ads[-1][1]
+             ads.append((len(songs),c['title']))
+-        s['seconds']+=c['length']
+-        s['offset']=c['length']
+-    assert len(set(songs))==(23 if key=='0' else 10)
++        s['seconds']+=d.current(s,clips)['length']
++        s['offset']=d.current(s,clips)['length']
++    assert len(set(songs))==(22 if key=='0' else 10)
+     assert ('Salisbury Steak' in {title for _,title in ads})==(key=='0')
+     print('shift',key,len(songs),'music plays',len(ads),'commercials')
+ ctx=dict(verified=True,from_hour=8,until_hour=20,ferry_report='current')

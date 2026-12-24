@@ -1,12 +1,13 @@
 # Fallout Mod Continuity Specification (*Fallout: Tale of Two Wastelands*)
 
-Status: `AUTHOR-APPROVED DIRECTION` (continuity independence and station reality); `WORKING DRAFT` (preferred basement quest, ages, homestead location, dialogue, and implementation)
+Ruling 047 governs the search for Len.
 
 ## 1. Value
+[Lindon Kelly](../characters/lindon-kelly.md) travels the Mojave and Far Harbor. He never enters the Capital Wasteland. Nobody knows why.
 
 [The Mercer family story](mercers.md) brings together the current timeline, voices, family history and quest spoilers.
 
-In its game adaptation for *Fallout: Tale of Two Wastelands*, Last Light Radio is a real, functioning broadcast station transmitting music, wasteland news, and married warmth across the ruins. Unlike the standalone graphic novel, Kit and Ruby Mercer can both exist as living people whom the player can listen to on the road and visit at their homestead -- turning cheerful on-air mentions of their son Len into an interactive moral discovery.
+Kit and Ruby run a working radio station. Their first request for news of Len is still unanswered when the player meets them.
 
 ---
 
@@ -26,18 +27,11 @@ In its game adaptation for *Fallout: Tale of Two Wastelands*, Last Light Radio i
 - **Ruby Mercer** Daytime co-host with Kit and his wife. Warm and quick-witted. About 60 in the provisional 2277 timeline.
 - **Len Mercer**: Kit and Ruby [adopted Len at four](../characters/len-mercer.md#how-len-joined-the-family) during their caravan years (Ruling 009). Len never spoke again after the rescue (Ruling 018). Only Kit gave him permission for a two-day ferry trip to trade for supplies. Len took a detour near the docks (Ruling 024).
 
-### Preferred Quest Concept: The Homestead Basement (`WORKING DRAFT`)
+### The search for Len
 
-- **Location** The family home is a lighthouse at Point Lookout. The [island layout](homestead/last-light-island.md) is a working draft.
-- **Setup** Kit spent the fourth night getting the transmitter working. Ruby made the first broadcast on the fifth morning, a plea for Len. Kit and Ruby found a feral ghoul in an abandoned house. The ghoul had killed Len there during his detour and picked up his Morse code clicker. Ruby believed it was Len. Kit knew from the silence that it wasn't.
-- **Len's fate (Ruling 020)** The ghoul stays completely silent and never uses the clicker. The player can later find Len's skeleton in that same house.
-- **Dramatic Payoff**: Innocent, affectionate broadcast remarks about looking after Len at home become deeply disturbing once the player visits the homestead and discovers what is downstairs.
-- **Four branches** See the [quest matrix](quests/homestead-basement-quest-draft.md) for which mechanics remain open.
-  1. **Leave the secret alone**: The station continues broadcasting normally, while the player carries the knowledge of what lies beneath the house.
-  2. **Kill the alleged Len without consent**: Kit and Ruby turn hostile toward the player.
-  3. *Release the ghoul*. Releasing the ghoul ends broadcasting permanently, regardless of who survives. Only on this branch, if Kit survives and chooses to say goodbye, he may deliver one final broadcast.
-  4. *Confront Kit*. Kit tells Ruby the truth and puts the ghoul down himself. Last Light Radio continues broadcasting. There is no farewell.
-- **Non-Merge Invariant (`AUTHOR-APPROVED DIRECTION`)**: Do not merge this basement feral-ghoul storyline with the archived earlier missing-son investigation quest ([`../archive/fallout-quest-missing-son-investigation.md`](../archive/fallout-quest-missing-son-investigation.md)). Exact quest stages, worldspace coordinates, dialogue trees, and script implementations remain `WORKING DRAFT` until author approval.
+Len died. [Ruling 048](../RULINGS.md#ruling-048---what-the-player-tells-the-mercers) governs the return. The player can bring closure and unlock conversations, give false hope, or mock the family so cruelly they go off air forever.
+
+Ruby went on air on the fifth morning. Kit and Ruby are still waiting when the player follows the trail from the ferry. A skeleton, personal belongings and a nearby ghoul with something resembling a clicker are the central discoveries. See [the investigation](quests/lens-last-sighting.md) and [Ruling 047](../RULINGS.md#ruling-047---lens-last-sighting).
 
 ---
 

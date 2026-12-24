@@ -4,6 +4,12 @@ Ruby catches Frank on a regular daytime call. They're both smiling.
 
 ## Script
 
+RUBY: Well, look who's found himself a working radio.
+
+[Carrier opens.]
+
+FRANK: Afternoon, Ruby.
+
 RUBY: You really ought to be more careful out there, sweetheart.
 
 FRANK: Ah, Ruby. I'm here for a good time, not a long time.
@@ -11,6 +17,8 @@ FRANK: Ah, Ruby. I'm here for a good time, not a long time.
 RUBY: Well, I'd prefer you had both.
 
 FRANK: That'd be nice, wouldn't it?
+
+[Carrier closes.]
 
 ## Delivery
 

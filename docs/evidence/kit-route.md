@@ -38,6 +38,7 @@ Ruling 009 establishes the adoption at age four. Aaron proposed the following da
 | 2254 | Ruby loses her mother and tribe and leaves the NCR. |
 | 2254-2255 | Kit finds Ruby on the road and stays with her without asking what happened. Both would be about 37-38. |
 | 2256 | After her recovery Ruby simply stays with Kit's crew. The two soon leave to start Rubicon Trading Company. The year and timing of their marriage remain provisional. |
+| 2256-2259 | Working window for [the Rubicon Ramblers](../../fallout-mod/mercers.md#the-rubicon-ramblers). A summer 2258 trading post tape is a proposed discovery. |
 | Before the rescue | Kit and Ruby pass the lighthouse on a Point Lookout run. Allow time for their return west to Arizona and later journey east with Len. The first trip need not coincide with the founding of Rubicon. |
 | 2259 | They take in Len, age four, at an unnamed settlement on old Route 66 between Kingman and Flagstaff. |
 | 2277 | Len would be 22. Kit and Ruby would be about 60. |

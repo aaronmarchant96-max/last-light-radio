@@ -1,0 +1,19 @@
+ref rSkiff
+ref rActor
+ref rFadeOut
+begin function {rSkiff, rActor}
+    if eval rActor != Player
+        return
+    endif
+    if eval Player.AuxVarGetFlt "*LLRFerryBusy"
+        return
+    endif
+    Player.AuxVarSetFlt "*LLRFerryBusy" 1
+    Player.AuxVarSetFlt "*LLRFerryTries" 0
+    Player.AuxVarSetRef "*LLRFerryFromCell" (Player.GetParentCell)
+    let rFadeOut := GetFormFromMod "PointLookout.esm" "000110D2"
+    if eval rFadeOut
+        ApplyImageSpaceModifier rFadeOut
+    endif
+    CallAfterSeconds 0.05 (CompileScript "LastLight/FerryArrive.txt") 0
+end

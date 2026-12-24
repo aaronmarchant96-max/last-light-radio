@@ -1,0 +1,99 @@
+--- a/director.py
++++ b/director.py
+@@ -140,6 +140,11 @@
+         kind = 'ad' if stem == 'BlamCo' else 'music'
+         clips['0-'+stem] = dict(key='0', kind=kind, title=title,
+             source=str(path), start=0., length=duration, days=0, lo=6, hi=24, needs={})
++    path = ROOT/'Mama/Ruby-Mercer-Live.wav'
++    with wave.open(str(path)) as audio:
++        duration = audio.getnframes()/audio.getframerate()
++    clips['ruby-live'] = dict(key='0', kind='special', title='Mama Gave Me a Name - Ruby Mercer',
++        source=str(path), start=0., length=duration, days=24, lo=19, hi=22, needs={})
+     return clips
+ 
+ def eligible(clip, ctx, clock, last):
+@@ -174,6 +179,12 @@
+             kind='ad'
+         elif key=='0' and left<=0 and any(c['kind']=='couple' for c in pool.values()):
+             kind='couple'
++        elif ('ruby-live' in pool and ctx.get('_tuned') and
++              clips.get(s['now'], {}).get('kind') == 'music' and
++              not (ctx.get('verified') is True and ctx.get('from_hour', math.inf) <= clock
++                   < ctx.get('until_hour', -math.inf) and ctx.get('len_status') == 'resolved')):
++            # Keep her record between songs. The normal turn rule guarantees music next.
++            kind='special'
+         else:
+             for k in sorted(s['due'],key=s['due'].get):
+                 if s['due'][k]<=s['seconds'] and any(c['kind']==k for c in pool.values()):
+@@ -209,7 +220,7 @@
+             s['family_last']=clock
+     elif kind=='ad':
+         s['ad_at']=s['count']+rng.randint(4,8)
+-    else:
++    elif kind!='special':
+         s['due'][kind]=s['seconds']+60*rng.randint(*CADENCE[kind])
+     s['last'][i]=clock
+     s['aired'][i]=s['serial']
+@@ -334,6 +345,7 @@
+             if now-checked>=2 or not checked:
+                 ctx=context()
+                 checked=now
++            ctx['_tuned']=tuned
+             ctx['_frank_live']=listener.poll(s,clips,clock,player,active,tuned)
+             # Only a natural, tuned transition can carry Kit into the record.
+             outgoing=clips.get(s['now'],{}) if active==before and tuned else {}
+--- a/test_director.py
++++ b/test_director.py
+@@ -7,7 +7,42 @@
+ import director as d
+ 
+ clips=d.catalogue()
+-assert len(clips)==157
++assert len(clips)==158
++
++def test_ruby():
++    c=clips['ruby-live']
++    assert c['length']>319 and c['days']==24
++    on={'_tuned':True}
++    def after_song(hour, ctx):
++        state=d.initial()
++        state.update(now='0-Neon',offset=clips['0-Neon']['length'])
++        d.advance(state,clips,hour,ctx,0)
++        return state
++    for hour in (18.99,22,23):
++        assert after_song(hour,on)['now']!='ruby-live'
++    assert after_song(20,{})['now']!='ruby-live'
++    assert after_song(20,dict(on,verified=True,from_hour=17,until_hour=23,len_status='resolved'))['now']!='ruby-live'
++    assert after_song(19,on)['now']=='ruby-live'
++    state=after_song(21.99,on)
++    assert state['now']=='ruby-live'
++    d.advance(state,clips,22.1,on,10)
++    assert state['now']=='ruby-live' and state['offset']==10
++    with tempfile.TemporaryDirectory() as folder:
++        path=Path(folder)/'test.json'
++        d.save(state,path)
++        assert d.restore(clips,path)==state
++    state['ad_at']=0
++    d.advance(state,clips,23,on,c['length']-10)
++    assert clips[state['now']]['kind']=='music'
++    d.choose(state,clips,23,on)
++    assert clips[state['now']]['kind']=='ad'
++    d.choose(state,clips,23,on)
++    assert clips[state['now']]['kind']=='music'
++    assert not d.eligible(c,on,21.99+23*24,state['last']['ruby-live'])
++    assert d.eligible(c,on,21.99+24*24,state['last']['ruby-live'])
++    print('PASS Ruby evening window, tuned only, cooldown, restore, continuous ending and ad separation')
++
++test_ruby()
+ for stem in ('Neon','TickTock','Tickets','Nail','BlamCo'):
+     clip=clips['0-'+stem]
+     assert clip['kind']==('ad' if stem=='BlamCo' else 'music')
+@@ -185,7 +220,7 @@
+         except StopIteration:pass
+     assert len(starts)==4 and abs(starts[1][1]-starts[0][1]-3)<.001 and starts[2]==starts[3],starts
+ simulate()
+-for k in ('0-Neon','0-TickTock','0-Tickets','0-Nail','0-BlamCo','0-velvet','1-velvet','0-3','1-24','1-ferry','0-glasses','couple-2','couple-100','id-short','0-20','0-18','0-33','1-1'):
++for k in ('ruby-live','0-Neon','0-TickTock','0-Tickets','0-Nail','0-BlamCo','0-velvet','1-velvet','0-3','1-24','1-ferry','0-glasses','couple-2','couple-100','id-short','0-20','0-18','0-33','1-1'):
+     c=clips[k]
+     subprocess.run(d.command(c,c['length']-.7),check=True,timeout=4,
+                    env=dict(os.environ,SDL_AUDIODRIVER='dummy'))

@@ -10,6 +10,20 @@ Kit and Ruby share the daytime show. Their listeners hear the easy conversation 
 
 ## 2. Mechanism
 
+### Writing and recording conversations
+
+For every new call, record introduction or interview, start with what each person wants from the other. Let something one of them hears change what they say next. A listener should be able to tell who these people are to each other.
+
+- Ruby and Frank. Give Frank a reason to call and Ruby something specific to notice. In [A Good Time](../fallout-mod/dialogue/frank-long-calls.md), he wants his record played twice so the other Rangers can hear it. Ruby hears gunfire. For a quieter call, she might recognize a voice behind him and ask after that Ranger. Let Frank ask Ruby something back. He gets to know her, too.
+- Kit and Ruby. Trust the shorthand of a long marriage. One can finish a chore while the other talks, correct a tiny detail, or let an old joke pass. Some exchanges can end with the record starting while they are still occupied.
+- Kit and a witness. Follow a detail that catches his ear. Let the caller correct him, protect a friend's reputation or bring the conversation back to something Kit missed. Keep an ordinary detour when it tells us why somebody cares.
+
+Read the exchange aloud. If a reply would still fit after removing the previous line, try a closer response. Use interruptions, hesitations and jokes only where the character has a reason for them. Keep first-time listeners oriented with a brief handoff and respect the existing call and quest rules.
+
+Record connected thoughts together when possible. Preserve breath and changes of pace within a take. A quick answer can come straight in. Leave room when someone has to remember or decide. Keep acknowledgements clear of important words and respect radio turn-taking. If the delivery feels rushed, try another performance before changing playback speed. Review the exchange at normal game volume with the radio effects on.
+
+[Timing references and audition findings](../docs/evidence/theta-sample.md#new-york-pacing-edit)
+
 ### Station Identity (`AUTHOR-APPROVED DIRECTION`)
 
 - **Station Name**: Last Light Radio (evolved in the Fallout mod baseline from predecessor station Radio Dominion).
@@ -25,9 +39,11 @@ Kit spent the fourth night getting the transmitter working. Ruby made the first 
 
 ### Regular callers
 
-Frank Doyle, the radio operator for Reilly's Rangers in the Capital Wasteland, is a regular listener and caller. Occasionally let the audience hear Frank come under fire or another Ranger call him back to the fight. Frank was already a Ranger when he first called. The Rangers are frequent listeners. The subject of that first call remains open.
+Frank Doyle, a rifleman and explosives expert for Reilly's Rangers in the Capital Wasteland, is a regular listener and caller. Occasionally let the audience hear Frank come under fire or another Ranger call him back to the fight. Frank was already a Ranger when he first called. The Rangers are frequent listeners. The subject of that first call remains open.
 
 [Just me and Steve](../fallout-mod/dialogue/frank-and-steve.md) is an occasional pre-quest call. Frank mentions Steve as casually as any patrol partner. Leave the explanation to the inventory. An occasional Canadian turn of phrase is enough. Never spell out Frank's origins on air.
+
+In [Raise One High, Alberta](../fallout-mod/dialogue/frank-long-calls.md#raise-one-high-alberta), Frank asks Ruby for Kylar Kennedy. The draft goes straight from the call to the record while Frank can still hear it. Trooper remains his outstanding request.
 
 #### Frank's timing
 
@@ -47,7 +63,7 @@ Frank requests Trooper's *We're Here for a Good Time (Not a Long Time)*. The sta
 
 Ruby keeps her service as a medic private. Kit knows only part of her story. Neither host recounts the loss of her tribe on air.
 
-Len never spoke again after the rescue at age four. He copied Kit with a pen before the family acquired his baseball pitch counter. That counter became his Morse code clicker. Keep the discovery of the clicker with the ghoul off the air.
+Len never spoke again after the rescue at age four. He copied Kit with a pen before the family acquired his baseball pitch counter. That counter became his Morse code clicker. Before the player reports back, Kit and Ruby are waiting for news. After [the return](../fallout-mod/dialogue/lens-last-sighting.md), the truth ends search appeals and opens new dialogue. A lie keeps the search alive. Deliberate ridicule ends every Last Light broadcast permanently for that save. The Lantern in the Valley can express Ruby's longing for Len without making the lyrics a literal account of his trip.
 
 ### Broadcast Editions and Schedule
 
@@ -63,8 +79,10 @@ Len never spoke again after the rescue at age four. He copied Kit with a pen bef
 2. **Footprints in the Dust**: Stories of travellers, survival tracks, places passed through, and human endurance along lonely roads.
 3. **Records from the Ruins**: Musical introductions, song histories, and reflections connecting recovered or remembered music to life before and after the fall.
 4. **The Midnight Hour**: Kit's signature deep-night monologue block -- quiet companionship, dry humour, and unflinching reflection for anyone awake in the dark.
-5. **Letters from the Wasteland**: Listener correspondence read and answered on air. (In the Fallout mod, reflects community reach; in the graphic novel, listener letters may be Kit's own fabrication.)
+5. **Letters from the Wasteland** belongs to Ruby Mercer. She reads listener correspondence and answers on air. (In the Fallout mod, reflects community reach; in the graphic novel, listener letters may be Kit's own fabrication.)
 6. **This Day Before the War**: Short historical vignettes and everyday memories from the world that existed before ruin, sharpening the contrast between ordinary memory and present loss.
+
+Kit Mercer hosts *Wasteland Curiosities* on the late-night show. Ruby can read an appeal before Kit follows a lead. Each broadcast makes sense on its own. Keep the mystery out of the original letter. See [the broadcast checks](../docs/evidence/theta-interview.md#ruby-and-kit).
 
 ### Production Pipeline Boundary (`AUTHOR-APPROVED DIRECTION`)
 

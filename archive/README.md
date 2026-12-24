@@ -21,7 +21,7 @@ Good creative iteration discards strong earlier ideas when sharper ones emerge, 
 
 ### Archived Records
 
-- [`fallout-quest-missing-son-investigation.md`](fallout-quest-missing-son-investigation.md) -- Earlier Fallout missing-son investigation storyline (capture, slavery, escape, death returning home, and three truth/hope endings), superseded by the homestead basement feral-ghoul concept.
+- [`fallout-quest-missing-son-investigation.md`](fallout-quest-missing-son-investigation.md) -- Earlier Fallout missing-son investigation storyline (capture, slavery, escape, death returning home, and three truth/hope endings), retained as history. See [the current search](../fallout-mod/quests/lens-last-sighting.md).
 - [`radio-dominion-origin-note.md`](radio-dominion-origin-note.md) -- Historical note on Radio Dominion, the predecessor station from which the Fallout mod iteration of Last Light Radio originated.
 
 ---

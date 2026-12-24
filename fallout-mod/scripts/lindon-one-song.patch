@@ -1,0 +1,22 @@
+--- a/director.py
++++ b/director.py
+@@ -292,6 +292,7 @@
+         return
+     key = '1' if clock%24 < 6 else '0'
+     pool = {i:c for i,c in clips.items() if 'artist' not in c and c['key']==key and
++            i not in ('0-marsh','1-marsh') and  # Alternate Blackwater Ferry take, including its artist intro.
+             ('bruce' not in c['needs'] or not 6<=clock%24<18) and
+             eligible(c,ctx,clock,s['last'].get(i)) and
+             (not c.get('family') or (clock-s.get('family_last',-math.inf)>=21*24
+--- a/test_director.py
++++ b/test_director.py
+@@ -184,7 +184,8 @@
+             ads.append((len(songs),c['title']))
+         s['seconds']+=d.current(s,clips)['length']
+         s['offset']=d.current(s,clips)['length']
+-    assert len(set(songs))==(23 if key=='0' else 14)
++    assert 'Blackwater Ferry' in songs and 'The Marsh Takes' not in songs
++    assert len(set(songs))==(22 if key=='0' else 13)
+     assert ('Salisbury Steak' in {title for _,title in ads})==(key=='0')
+     print('shift',key,len(songs),'music plays',len(ads),'commercials')
+ ctx=dict(verified=True,from_hour=8,until_hour=20,ferry_report='current')

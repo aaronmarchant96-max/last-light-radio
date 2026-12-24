@@ -1,0 +1,47 @@
+--- a/RadioDominion/LastLight/director.py
++++ b/RadioDominion/LastLight/director.py
+@@ -204,6 +204,24 @@
+             source=str(path),start=0.,length=length,days=0,lo=0,hi=24,needs={'bruce':True})
+     if (ROOT/'RecordRoom/index.json').is_file():
+         artist_radio.register(clips,ROOT/'RecordRoom')
++    songs = ROOT / 'December18'
++    for name, title, performer in (
++        ('wind', "Don't Answer the Wind", 'Lindon Kelly with Debbie Miller'),
++        ('sun', 'Somewhere the Sun Still Shines', 'The Velvet Valentines'),
++    ):
++        path = songs / (name + '.wav')
++        with wave.open(str(path)) as audio:
++            length = audio.getnframes() / audio.getframerate()
++        for shift in ('0', '1'):
++            clips[shift+'-'+name] = dict(key=shift, kind='music', title=title,
++                performer=performer, source=str(path), start=0., length=length,
++                days=0, lo=0, hi=24, needs={})
++    path = songs / 'margaret.wav'
++    with wave.open(str(path)) as audio:
++        length = audio.getnframes() / audio.getframerate()
++    song = clips['0-sun']
++    clips['artist-margaret'] = dict(song, artist='margaret', record='0-sun',
++        source=str(path), length=length, lead=length-song['length'])
+     return clips
+ 
+ def bruce_hired(game,clock):
+--- a/RadioDominion/LastLight/test_director.py
++++ b/RadioDominion/LastLight/test_director.py
+@@ -7,7 +7,7 @@
+ import director as d
+ 
+ clips=d.catalogue()
+-assert len(clips)==183
++assert len(clips)==188
+ for shift in '01':
+     ferry, marsh = (clips[shift+suffix] for suffix in ('-ferry','-marsh'))
+     assert ferry['performer']==marsh['performer']=='Lindon Kelly'
+@@ -185,7 +185,7 @@
+         s['seconds']+=d.current(s,clips)['length']
+         s['offset']=d.current(s,clips)['length']
+     assert 'Blackwater Ferry' in songs and 'The Marsh Takes' not in songs
+-    assert len(set(songs))==(22 if key=='0' else 13)
++    assert len(set(songs))==(24 if key=="0" else 15)
+     assert ('Salisbury Steak' in {title for _,title in ads})==(key=='0')
+     print('shift',key,len(songs),'music plays',len(ads),'commercials')
+ ctx=dict(verified=True,from_hour=8,until_hour=20,ferry_report='current')

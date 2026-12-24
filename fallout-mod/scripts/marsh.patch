@@ -1,0 +1,41 @@
+--- a/RadioDominion/LastLight/director.py
++++ b/RadioDominion/LastLight/director.py
+@@ -69,6 +69,13 @@
+         for key in EDITION:
+             clips[key+'-ferry'] = dict(key=key,kind='music',title='Blackwater Ferry',performer='Lindon Kelly',
+                 start=0.0,length=ferry_length,days=0,lo=0,hi=24,needs={},source=str(ferry))
++    marsh=ROOT/'Lindon/marsh.wav'
++    with wave.open(str(marsh)) as audio:
++        duration=audio.getnframes()/audio.getframerate()
++    for key in EDITION:
++        clips[key+'-marsh']=dict(key=key,kind='music',title='The Marsh Takes',
++            performer='Lindon Kelly',start=0.,length=duration,days=0,lo=0,hi=24,
++            needs={},source=str(marsh))
+     glasses = ROOT / 'Glasses/soft.wav'
+     if glasses.is_file():
+         with wave.open(str(glasses)) as audio:
+--- a/RadioDominion/LastLight/test_director.py
++++ b/RadioDominion/LastLight/test_director.py
+@@ -7,7 +7,12 @@
+ import director as d
+ 
+ clips=d.catalogue()
+-assert len(clips)==172
++assert len(clips)==174
++for shift in '01':
++    ferry, marsh = (clips[shift+suffix] for suffix in ('-ferry','-marsh'))
++    assert ferry['performer']==marsh['performer']=='Lindon Kelly'
++    assert ferry['title']=='Blackwater Ferry' and marsh['title']=='The Marsh Takes'
++    assert ferry['source']!=marsh['source']
+ assert not any(c['title']=='Under Forgiving Skies' for c in clips.values())
+ assert all(c['title'] != 'My Atomic Sweetheart' for c in clips.values())
+ for retired in ('0-30','1-7','0-12'):
+@@ -179,7 +184,7 @@
+             ads.append((len(songs),c['title']))
+         s['seconds']+=d.current(s,clips)['length']
+         s['offset']=d.current(s,clips)['length']
+-    assert len(set(songs))==(22 if key=='0' else 13)
++    assert len(set(songs))==(23 if key=='0' else 14)
+     assert ('Salisbury Steak' in {title for _,title in ads})==(key=='0')
+     print('shift',key,len(songs),'music plays',len(ads),'commercials')
+ ctx=dict(verified=True,from_hour=8,until_hour=20,ferry_report='current')

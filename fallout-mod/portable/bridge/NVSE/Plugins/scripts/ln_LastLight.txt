@@ -1,0 +1,5 @@
+; Override the development clock in this profile only.
+if IsModLoaded "CustomPipboyRadio.esm"
+    SetOnFastTravelEventHandler (CompileScript "LastLight/PortableTravel.txt") 1
+    CallAfterSeconds 2.0 (CompileScript "LastLight/PortableTick.txt") 0
+endif

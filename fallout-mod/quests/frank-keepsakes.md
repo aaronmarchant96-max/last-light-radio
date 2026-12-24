@@ -4,6 +4,12 @@ Open Frank's belongings and one entry simply reads **Steve**. Pick it up and tur
 
 Frank is from what remains of Alberta. The nod to home is a worn "403" scratched into the back of his guitar pick. Leave it unexplained. No maple leaf, flag or dialogue pointing it out. It gives no explanation for his taste in records.
 
+## Chinook, the gift waiting at the lighthouse
+
+When Kit learned Frank was from Alberta, he tracked down a Canadian service rifle through an old caravan contact. Its name recalls the warm Chinook winds back home. Ruby put it away for Frank's first visit. She told him he had to come collect his surprise himself. He never learned what it was.
+
+Chinook stays at the lighthouse. Only the [gift scene](frank-doyle.md#chinook) passes it to the player. The seven hotel pickups below are unchanged.
+
 ## Proposed pickups
 
 All seven items belong to the same encounter in the Statesman Hotel. Only the holotape advances [A Good Time (Not a Long Time)](frank-doyle.md). These are design targets, pending implementation.

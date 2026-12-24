@@ -3,13 +3,13 @@ import hashlib
 import math
 import time
 
-# Durations are seconds. The final pair bounds Frank's first spoken line.
+# Durations are seconds. The final pair bounds Frank's spoken line used for the receipt.
 CALLS = (
-    ("A Good Time", 12.264, 3.55, 7.23),
-    ("Just Me and Steve", 8.304, .15, 2.23),
-    ("A Forecast", 10.104, 2.99, 4.43),
-    ("Directions", 11.064, 3.55, 5.07),
-    ("A Postcard", 9.960, .15, 1.59),
+    ("A Good Time", 34.965, 7.325, 9.175),
+    ("Just Me and Steve", 30.06, 5.185, 9.105),
+    ("A Forecast", 24.87, 2.335, 5.745),
+    ("Directions", 29.76, 2.865, 8.065),
+    ("A Postcard", 29.0, 3.425, 7.405),
 )
 
 
@@ -73,7 +73,7 @@ class Listener:
             self.started = None
             return bool(token and tuned)
         start, end = clip['frank']
-        # Require continuous playback inside Frank's line, not merely selection.
+        # Require continuous playback inside Frank's selected line, not merely selection.
         now = time.monotonic()
         if not start+.15 <= state['offset'] <= end:
             self.started = None

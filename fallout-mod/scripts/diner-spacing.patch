@@ -1,0 +1,60 @@
+--- a/RadioDominion/LastLight/director.py
++++ b/RadioDominion/LastLight/director.py
+@@ -170,12 +170,18 @@
+     return dict(version=2,kit31=True,seed=os.urandom(16).hex(),clock=None,now=None,offset=0,seconds=0,songs=[],aired={},last={},count=0,
+                 ad_at=5,due={'ident':0,'feature':360,'news':240},turn=0,serial=0)
+ 
++DINER = '0-16'
++DINER_GAP = 72
++
+ def choose(s,clips,clock,ctx):
+     key = '1' if clock%24 < 6 else '0'
+     pool = {i:c for i,c in clips.items() if 'artist' not in c and c['key']==key and
+             eligible(c,ctx,clock,s['last'].get(i)) and
+             (not c.get('family') or (clock-s.get('family_last',-math.inf)>=21*24
+              and ctx.get('len_status','missing')=='missing'))}
++    # Start old rotations with a full break. Waiting in-game cannot skip it.
++    if s['count'] < s.setdefault('diner_after',s['count']+DINER_GAP):
++        pool.pop(DINER,None)
+     rng = random.Random((s['seed']+str(s['serial'])))
+     # Only daytime records count. Reserve one song of slack for an ad collision.
+     left=min(2,s.get('couple_left',2))
+@@ -235,6 +241,8 @@
+         if pool[i].get('family'):
+             s['family_last']=clock
+     elif kind=='ad':
++        if i==DINER:
++            s['diner_after']=s['count']+DINER_GAP
+         s['ad_at']=s['count']+rng.randint(4,8)
+     elif kind!='special':
+         s['due'][kind]=s['seconds']+60*rng.randint(*CADENCE[kind])
+--- a/RadioDominion/LastLight/test_director.py
++++ b/RadioDominion/LastLight/test_director.py
+@@ -44,6 +44,27 @@
+     print('PASS Ruby evening window, tuned only, cooldown, restore, continuous ending and ad separation')
+ 
+ test_ruby()
++def test_diner():
++    assert clips[d.DINER]['title']=="Happy Jack's Atomic Diner"
++    state=d.initial()
++    state.update(count=139,turn=0,ad_at=139)
++    for key,clip in clips.items():
++        if clip['kind']=='ad' and key!=d.DINER:
++            state['last'][key]=0
++            state['aired'][key]=0
++    d.choose(state,clips,12,{})
++    assert state['now']!=d.DINER and state['diner_after']==211
++    with tempfile.TemporaryDirectory() as folder:
++        f=Path(folder)/'test.json'
++        d.save(state,f)
++        state=d.restore(clips,f)
++    for count in (210,211,282):
++        state.update(count=count,ad_at=count,turn=0)
++        d.choose(state,clips,12+count*24,{})
++        assert (state['now']==d.DINER)==(count==211)
++    assert state['diner_after']==283
++    print('PASS diner cooldown, first run, reload, game time jump and exact boundary')
++test_diner()
+ for stem in ('Neon','TickTock','Tickets','Nail','BlamCo'):
+     clip=clips['0-'+stem]
+     assert clip['kind']==('ad' if stem=='BlamCo' else 'music')

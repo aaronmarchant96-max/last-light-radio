@@ -18,6 +18,24 @@ radio.register(clips, root / "Frank")
 calls = {key for key in clips if key.startswith("frank-")}
 assert len(calls) == 5
 for key in calls:
+    start, end = clips[key]['frank']
+    assert 1 < start < end < clips[key]['length']
+    assert end - start >= 1.1, key
+    with tempfile.TemporaryDirectory() as directory:
+        probe = radio.Listener(Path(directory))
+        probe.receipt.parent.mkdir(parents=True)
+        probe.signal.write_text("1234567 0 0 1.5")
+        probe.poll({'now': None}, clips, 36, None, None, True)
+        audio = Mock()
+        audio.poll.return_value = None
+        with patch.object(radio.time, 'monotonic') as clock:
+            for offset in (.1, start - .1, start + .15, start + .89, start + .95):
+                clock.return_value = offset
+                probe.poll({'now': key, 'offset': offset, 'serial': 1},
+                           clips, 36, audio, 1, True)
+                if offset < start + .95:
+                    assert not probe.receipt.exists(), key
+        assert probe.receipt.read_text() == "1234567", key
     assert not d.eligible(clips[key], {}, 12, None)
     assert not d.eligible(clips[key], {"_frank_live": True}, 3, None)
     assert d.eligible(clips[key], {"_frank_live": True}, 12, None)

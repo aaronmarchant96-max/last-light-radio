@@ -30,6 +30,12 @@ Place one optional copy of [Frank's recording](../dialogue/frank-the-last-reques
 - If the news has already reached them another way, the tape still gives them his goodbye. Do not repeat the death notification or tribute. A private listening scene can happen even if the station has shut down, provided both hosts are alive. It cannot restart the station.
 - The public tribute remains undecided. No live farewell call from Frank.
 
+## Chinook
+
+After the player delivers the tape and both Mercers finish listening, let the silence close that scene. In a separate [conversation at the lighthouse](../dialogue/frank-the-last-request.md#the-gift), Kit and Ruby offer the player the welcome gift they saved for Frank. Keep the reason personal. Neither host mentions payment.
+
+Give Chinook once, even if the station is silent or the tribute already aired. Private playback by the player alone never unlocks the gift. Returning to the lighthouse or replaying the recording cannot grant another copy.
+
 ## While they still expect him to call
 
 Keep normal music and programming between these moments. Three separate presenter segments are a proposed minimum. The first exchange is Aaron's. The other two are drafts.
@@ -61,7 +67,7 @@ The [offline prototype](../scripts/frank_schedule.py) keeps the following facts 
 - Only set the listener memory when playback succeeded while tuned in during Frank's own lines. A scheduled call, a host mentioning Frank or fast travel alone cannot establish that. Actual human attention cannot be measured.
 - Recheck eligibility when a clip starts. Drop a pending live call when the quest starts. A repeated quest event must never reset the count.
 - Count finished presenter segments, including broadcasts the player missed. Do not advance on failed or skipped clips. After three segments, continue ordinary programming until a separate event brings the news. The count alone cannot inform the hosts.
-- When a tribute is ready, use a familiar version if the player heard Frank, otherwise introduce him as the Rangers' radio operator who often called in. Neither version assumes the player heard his specific request. Do not replay a completed tribute or override a permanent station shutdown.
+- When a tribute is ready, use a familiar version if the player heard Frank, otherwise introduce him as a Ranger who often called in. Neither version assumes the player heard his specific request. Do not replay a completed tribute or override a permanent station shutdown.
 
 ## Verification
 

@@ -1,0 +1,307 @@
+--- a/RadioDominion/LastLight/director.py
++++ b/RadioDominion/LastLight/director.py
+@@ -117,16 +117,15 @@
+             raise FileNotFoundError(path)
+         clips[i].update(start=0,length=duration,source=str(path),lead=lead)
+     spot = ROOT/'Salisbury/spot.wav'
+-    laugh = ROOT/'Salisbury/chuckle.wav'
+-    if spot.is_file() and laugh.is_file():
++    if spot.is_file():
+         with wave.open(str(spot)) as recording:
+             duration = recording.getnframes()/recording.getframerate()
+         clips['ad-salisbury'] = dict(key='0',kind='ad',title='Salisbury Steak',
+             source=str(spot),start=0.,length=duration,days=0,lo=6,hi=24,
+-            needs={},overlap=str(laugh))
++            needs={})
+     # Share the song title across shifts so the rotation remembers both versions.
+     for key, edition, lo, hi in [('0','day',6,24),('1','night',0,6)]:
+-        record = ROOT/'VelvetValentines'/(edition+'.wav')
++        record = ROOT/('StudioEdits' if key=='0' else 'VelvetValentines')/(edition+'.wav')
+         if record.is_file():
+             with wave.open(str(record)) as audio:
+                 duration = audio.getnframes()/audio.getframerate()
+@@ -148,7 +147,7 @@
+     road = ROOT.parent/'music-inbox/Rubicon-Ramblers/That-Old-Road-OBS.flac'
+     clips['0-road'] = dict(key='0', kind='music', title="That Old Road's Got Him by the Collar",
+         source=str(road), start=0., length=212.16, days=0, lo=6, hi=24, needs={})
+-    path = ROOT/'Mama/Ruby-Mercer-Live.wav'
++    path = ROOT/'StudioEdits/Ruby-Mercer-Live.wav'
+     with wave.open(str(path)) as audio:
+         duration = audio.getnframes()/audio.getframerate()
+     clips['ruby-live'] = dict(key='0', kind='special', title='Mama Gave Me a Name - Ruby Mercer',
+@@ -156,8 +155,78 @@
+     artist_radio.register(clips,ROOT/'Artists')
+     for key in RETIRED:
+         del clips[key]
++    # Preserve the full versions and their IDs so an in-flight show can resume.
++    for i in (*songs, *pairs):
++        if i in clips:
++            start,length,*_=songs[pairs.get(i,i)]
++            c=clips[i]
++            c['plain']=dict(c,source=str(ROOT/'DayMaster.wav'),start=start,length=length)
++            if pairs.get(i,i)=='0-22':
++                c['closing']=True
++                c['after']=dict(c,start=c['lead'],length=c['length']-c['lead'])
++    # The banter overlaps the fiddle. Use the unmixed record, never trim that mix.
++    sky=bank/'sky.mp3'
++    # 8,513,280 decoded frames at 44.1 kHz, excluding MP3 padding.
++    clips["0-3"]["plain"]=dict(clips["0-3"],source=str(sky),length=8513280/44100)
++    clips['0-3']['closing']=True
++    for key,lead in [('0',14.81),('1',16.29)]:
++        c=clips[key+'-velvet']
++        c['lead']=lead
++        c['plain']=dict(c,start=lead,length=c['length']-lead)
++        # Ferry build has 0.48s after Kit, 0.85s after the song and 0.75s trailing.
++        c=clips[key+'-ferry']
++        c['closing']=True
++        c['lead']=12.65+.48
++        c['plain']=dict(c,start=c['lead'],length=c['length']-c['lead']-13.75-.75)
+     return clips
+ 
++def current(s,clips):
++    c=clips[s['now']]
++    return c.get(s.get('cut'),c)
++
++def listened(s,clips,tuned,player,active):
++    # A clock jump or a late tune-in is not a completed exchange.
++    i=s['now']
++    c=clips.get(i,{})
++    intro=c.get('kind')=='music' and 'plain' in c and not s.get('cut')
++    if not intro and (c.get('kind')!='couple' or 'frank' in c):
++        return
++    if not tuned or not player or active!=s['serial'] or player.poll() is not None:
++        s.pop('talk_start',None)
++        return
++    # Only a live player in this serial may start the receipt.
++    if s['offset']<.8:
++        s['talk_start']=active
++    threshold=c['lead'] if intro else c['length']*.85
++    if s.get('talk_start')==active and s['offset']>=threshold:
++        if intro:
++            s.setdefault('intro_heard',{})[c['title']]=active
++        else:
++            s.setdefault('talk_heard',{})[i]=active
++        s.pop('talk_start',None)
++
++def presentation(s,c,variant,allow,rng):
++    title=c['title']
++    previous=s.setdefault('hosted',{})
++    last=s.setdefault('host_count',{})
++    if variant or 'plain' not in c:
++        previous[title]=bool(variant)
++        return
++    # One bare play between presentations, including day/night crossovers.
++    # Start legacy histories with a clean pass. Waiting does not burn the gap.
++    gap=23 if c['key']=='0' else 20
++    hosted=(allow and not previous.get(title,True)
++            and s['count']-last.get(title,-100)>=gap and (c['key']=='0' or rng.random()<.85))
++    previous[title]=hosted
++    if not hosted:
++        s['cut']='plain'
++        return
++    last[title]=s['count']
++    if 'after' in c and rng.random()<.5:
++        s['cut']='after'
++    if c.get('closing'):
++        s['turn']=1  # keep a spoken ending clear of another break
++
+ def eligible(clip, ctx, clock, last):
+     if not clip['lo'] <= clock%24 < clip['hi']:
+         return False
+@@ -172,7 +241,7 @@
+             all(ctx.get(k)==v for k,v in clip['needs'].items()))
+ 
+ def initial():
+-    return dict(version=2,kit31=True,seed=os.urandom(16).hex(),clock=None,now=None,offset=0,seconds=0,songs=[],aired={},last={},count=0,
++    return dict(version=2,studio_edits=True,kit31=True,seed=os.urandom(16).hex(),clock=None,now=None,offset=0,seconds=0,songs=[],aired={},last={},count=0,
+                 ad_at=5,due={'ident':0,'feature':360,'news':240},turn=0,serial=0)
+ 
+ DINER = '0-16'
+@@ -189,7 +258,9 @@
+         pool.pop(DINER,None)
+     rng = random.Random((s['seed']+str(s['serial'])))
+     # Only daytime records count. Reserve one song of slack for an ad collision.
+-    left=min(2,s.get('couple_left',2))
++    tuned=ctx.get('_tuned',False)
++    left=s.get('couple_left',2)
++    allow=tuned and not s['turn']
+     kind = 'music'
+     if s['turn']==0:
+         if s['count'] >= s['ad_at'] and key=='0':
+@@ -215,8 +286,9 @@
+     elif kind=='couple':
+         ids=frank_radio.candidates(ids,pool,s)
+         # Prefer unseen conversations. Once exhausted, mix up the least recent half.
+-        ids.sort(key=lambda i:s['aired'].get(i,-1))
+-        ids=[i for i in ids if i not in s['aired']] or ids[:max(1,len(ids)//2)]
++        history=s.get('talk_heard',{}) if tuned and not any('frank' in pool[j] for j in ids) else s['aired']
++        ids.sort(key=lambda i:history.get(i,-1))
++        ids=[i for i in ids if i not in history] or ids[:max(1,len(ids)//2)]
+     else:
+         unheard = [i for i in ids if i not in s['last']]
+         if unheard:
+@@ -224,25 +296,36 @@
+         elif len(ids)>1:
+             ids.remove(max(ids,key=s['aired'].get))
+     variant=None
+-    if kind=='couple' and not any('frank' in pool[j] for j in ids):
+-        records=[j for j,c in pool.items() if c['kind']=='music' and c['title'] not in s['songs'][-12:]]
++    if kind=='couple' and tuned and rng.random()<.60 and not any('frank' in pool[j] for j in ids):
++        records=[j for j,c in pool.items() if c['kind']=='music' and c['title'] not in s['songs'][-12:]
++                 and not s.get('hosted',{}).get(c['title'],False)]
+         variant=artist_radio.pick(s,clips,records,clock,ctx,rng)
+     if variant:
+         kind='music'
+         i=clips[variant]['record']
+     else:
++        if kind=='music' and allow and key=='0' and rng.random()<.54:
++            # Seek a ready intro only among songs outside the existing repeat window.
++            ready=[j for j in ids if 'plain' in pool[j]
++                   and s.get('hosted',{}).get(pool[j]['title']) is False
++                   and s['count']+1-s.get('host_count',{}).get(pool[j]['title'],-100)>=23]
++            unheard=[j for j in ready if pool[j]['title'] not in s.get('intro_heard',{})]
++            ids=unheard or ready or ids
+         i=rng.choice(ids)
++    s.pop("cut",None)
++    s.pop("talk_start",None)
+     s.update(now=i,offset=0,serial=s['serial']+1,turn=int(kind!='music'))
+     if kind=='music':
+         s['songs']=(s['songs']+[pool[i]['title']])[-12:]
+         s['count']+=1
++        presentation(s,pool[i],variant,allow,rng)
+         if key=='0':
+             s['couple_left']=max(0,left-1)
+     elif kind=='couple':
+         if 'frank' not in pool[i]:
+             s['artist_skip']=0
+         s['frank_gap']=2 if 'frank' in pool[i] else max(0,s.get('frank_gap',0)-1)
+-        s['couple_left']=1 if 'frank' in pool[i] else rng.choice((1,2,2))
++        s['couple_left']=1 if 'frank' in pool[i] else rng.choice((2,3,3,3) if tuned else (1,2,2))
+         if pool[i].get('family'):
+             s['family_last']=clock
+     elif kind=='ad':
+@@ -254,7 +337,7 @@
+     s['last'][i]=clock
+     s['aired'][i]=s['serial']
+     if variant:
+-        s.update(now=variant,artist_skip=1,couple_left=1)
++        s.update(now=variant,artist_skip=1,couple_left=2)
+         s['last'][variant]=clock
+         s['aired'][variant]=s['serial']
+ 
+@@ -266,8 +349,8 @@
+         choose(s,clips,clock,ctx)
+     s['seconds']+=elapsed
+     s['offset']+=elapsed
+-    while s['offset']>=clips[s['now']]['length']:
+-        excess=s['offset']-clips[s['now']]['length']
++    while s['offset']>=current(s,clips)['length']:
++        excess=s['offset']-current(s,clips)['length']
+         choose(s,clips,clock,ctx)
+         s['offset']=excess
+ 
+@@ -281,6 +364,13 @@
+         return initial()
+     s=json.loads(path.read_text())
+     s.pop('artist_listening',None)
++    s.pop('talk_start',None)
++    # Preserve the point in the song on the first reload after the studio edits.
++    if not s.get('studio_edits') and s.get('cut')!='plain':
++        for key,at,removed in [('0-velvet',14.75,.96),('ruby-live',349.88,1.44)]:
++            if s.get('now')==key and s['offset']>at:
++                s['offset']=max(at,s['offset']-removed)
++    s['studio_edits']=True
+     if not s.get('kit31') and s.get('now') in clips:
+         c=clips[s['now']]
+         s['offset']=min(s['offset']+c.get('lead',0),c['length']-.01)
+@@ -290,7 +380,7 @@
+         s['offset']=0
+         if s.get('version')==2:
+             return s
+-    if s['version']!=2 or not 0<=s['offset']<clips[s['now']]['length']:
++    if s['version']!=2 or not 0<=s['offset']<current(s,clips)['length']:
+         raise ValueError('Invalid rotation')
+     return s
+ 
+@@ -322,7 +412,6 @@
+     frank_radio.register(clips,ROOT/'Frank')
+     listener=frank_radio.Listener(play.state.parent)
+     s=restore(clips)
+-    overlap=None
+     player=active=previous=None
+     last=written=travel_until=checked=0
+     ctx={}
+@@ -351,10 +440,9 @@
+                     sample=(active is not None,previous,scale)
+                 else:
+                     if last:
+-                        play.stop(overlap)
+-                        overlap=None
+                         play.stop(player)
+                         s.pop('artist_listening',None)
++                        s.pop("talk_start",None)
+                         checked=0
+                         save(s)
+                         player=active=previous=None
+@@ -385,32 +473,25 @@
+                 checked=now
+             ctx['_tuned']=tuned
+             ctx['_frank_live']=listener.poll(s,clips,clock,player,active,tuned)
+-            # Only a natural, tuned transition can carry Kit into the record.
+-            outgoing=clips.get(s['now'],{}) if active==before and tuned else {}
++            listened(s,clips,tuned,player,active)
+             artist_radio.listen(s,clips,tuned,player,active)
+             advance(s,clips,clock,ctx,elapsed)
+             target=s['serial'] if tuned else None
+             if target!=active:
+-                play.stop(overlap)
+-                overlap=None
+                 play.stop(player)
+                 player=None
+                 active=target
+                 if tuned:
+-                    c=clips[s['now']]
++                    c=current(s,clips)
+                     print('On air',c['title'],round(s['offset'],2),flush=True)
+                     player=subprocess.Popen(command(c,s['offset']))
+-                    if outgoing.get('overlap') and c['kind']=='music' and target==before+1:
+-                        overlap=subprocess.Popen(['ffplay','-loglevel','error','-nodisp',
+-                            '-volume','45','-autoexit',outgoing['overlap']])
+             elif player and player.poll() is not None:
+-                if player.returncode or clips[s['now']]['length']-s['offset']>1:
++                if player.returncode or current(s,clips)['length']-s['offset']>1:
+                     raise RuntimeError('Premature audio exit')
+             if before!=s['serial'] or now-written>=15:
+                 save(s)
+                 written=now
+     finally:
+-        play.stop(overlap)
+         play.stop(player)
+         if s['now'] in clips:
+             save(s)
+--- a/RadioDominion/LastLight/test_director.py
++++ b/RadioDominion/LastLight/test_director.py
+@@ -85,7 +85,7 @@
+     assert d.eligible(item,{},hour,None) and not d.eligible(item,{},other,None)
+     assert item['length']>274.29
+ spot=clips['ad-salisbury']
+-assert spot['kind']=='ad' and spot['length']>83 and Path(spot['overlap']).is_file()
++assert spot['kind']=='ad' and spot['length']>83 and 'overlap' not in spot
+ assert d.eligible(spot,{},12,None) and not d.eligible(spot,{},2,None)
+ from Kit31.map import talk,songs,pairs
+ for i in (set(talk)|set(songs)|set(pairs)|{'0-3','0-17'})-d.RETIRED:
+@@ -218,11 +218,9 @@
+         try:d.run()
+         except StopIteration:pass
+     assert players[0][0]==spot['source']
+-    laughs=[p for file,p in players if file==spot['overlap']]
+-    assert len(laughs)==int(tuned and not jump)
+-    if laughs:
+-        assert clips[s['now']]['kind']=='music' and len(players)==3
+-        laughs[0].terminate.assert_called_once()
++    assert all(not str(file).endswith('chuckle.wav') for file,_ in players)
++    if tuned and not jump:
++        assert clips[s['now']]['kind']=='music' and len(players)==2
+ check_salisbury(0,True)
+ check_salisbury(1,True)
+ check_salisbury(0,False)

@@ -1,0 +1,68 @@
+--- a/RadioDominion/LastLight/director.py
++++ b/RadioDominion/LastLight/director.py
+@@ -38,6 +38,9 @@
+ # Minutes of active broadcast between opportunities, independent of song count.
+ CADENCE = {'ident':(15,25),'feature':(8,16),'news':(20,35)}
+ 
++# Keep the original masters and Kit overlay intact for archival playback.
++RETIRED = {'0-30', '1-7'}  # Under Forgiving Skies, daytime intro included
++
+ def catalogue():
+     clips = {}
+     for key,(file,digest,frames) in EDITION.items():
+@@ -151,6 +154,8 @@
+     clips['ruby-live'] = dict(key='0', kind='special', title='Mama Gave Me a Name - Ruby Mercer',
+         source=str(path), start=0., length=duration, days=24, lo=19, hi=22, needs={})
+     artist_radio.register(clips,ROOT/'Artists')
++    for key in RETIRED:
++        del clips[key]
+     return clips
+ 
+ def eligible(clip, ctx, clock, last):
+@@ -280,7 +285,7 @@
+         c=clips[s['now']]
+         s['offset']=min(s['offset']+c.get('lead',0),c['length']-.01)
+         s['kit31']=True
+-    if str(s.get('now')).startswith('frank-'):
++    if s.get('now') in RETIRED or str(s.get('now')).startswith('frank-'):
+         s['now']=None
+         s['offset']=0
+         if s.get('version')==2:
+--- a/RadioDominion/LastLight/test_director.py
++++ b/RadioDominion/LastLight/test_director.py
+@@ -7,7 +7,16 @@
+ import director as d
+ 
+ clips=d.catalogue()
+-assert len(clips)==170
++assert len(clips)==168
++assert not any(c['title']=='Under Forgiving Skies' for c in clips.values())
++assert clips['0-12']['title']=='My Atomic Sweetheart'
++for retired in ('0-30','1-7'):
++    assert retired not in clips
++    with tempfile.TemporaryDirectory() as folder:
++        path=Path(folder)/'old.json'
++        d.save(dict(d.initial(),now=retired,offset=67),path)
++        resumed=d.restore(clips,path)
++        assert resumed['now'] is None and resumed['offset']==0
+ assert clips['0-road']['title']=="That Old Road's Got Him by the Collar"
+ 
+ def test_ruby():
+@@ -79,7 +88,7 @@
+ assert spot['kind']=='ad' and spot['length']>83 and Path(spot['overlap']).is_file()
+ assert d.eligible(spot,{},12,None) and not d.eligible(spot,{},2,None)
+ from Kit31.map import talk,songs,pairs
+-for i in set(talk)|set(songs)|set(pairs)|{'0-3','0-17'}:
++for i in (set(talk)|set(songs)|set(pairs)|{'0-3','0-17'})-d.RETIRED:
+     assert Path(clips[i]['source']).parent==d.ROOT/'Kit31'
+ old=d.initial()
+ for tick in range(500):
+@@ -170,7 +179,7 @@
+             ads.append((len(songs),c['title']))
+         s['seconds']+=c['length']
+         s['offset']=c['length']
+-    assert len(set(songs))==(24 if key=='0' else 11)
++    assert len(set(songs))==(23 if key=='0' else 10)
+     assert ('Salisbury Steak' in {title for _,title in ads})==(key=='0')
+     print('shift',key,len(songs),'music plays',len(ads),'commercials')
+ ctx=dict(verified=True,from_hour=8,until_hour=20,ferry_report='current')

@@ -1,0 +1,27 @@
+ref rMain
+ref rSteel
+ref rWater
+ref rVirus
+int iToken
+int iPure
+int iRoad
+begin function {}
+    let iToken := Player.AuxVarGetFlt "*LLRFrankLoad"
+    let rMain := GetFormFromMod "Fallout3.esm" "014E91"
+    let rVirus := GetFormFromMod "Fallout3.esm" "014E93"
+    let rSteel := GetFormFromMod "BrokenSteel.esm" "000802"
+    let rWater := GetFormFromMod "BrokenSteel.esm" "003B42"
+    if eval iToken > 0 && rMain && rVirus && rSteel && rWater
+        let iPure := 0
+        let iRoad := 0
+        if eval (GetQuestCompleted rMain) && (GetStage rVirus) != 100 && !(GetStageDone rVirus 100)
+            if eval (GetStage rSteel) >= 10 || (GetQuestCompleted rSteel) || (GetObjectiveDisplayed rSteel 10)
+                let iPure := 1
+                if eval (GetStage rWater) >= 10 || (GetQuestCompleted rWater) || (GetObjectiveDisplayed rWater 2) || (GetObjectiveCompleted rWater 2)
+                    let iRoad := 1
+                endif
+            endif
+        endif
+        WriteStringToFile "LastLightPurity.txt" 0 "%.0f %g %g %.6f" iToken iPure iRoad GameDaysPassed
+    endif
+end

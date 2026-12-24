@@ -1,0 +1,43 @@
+; Safe runtime interior cleanup for LastLightIsland.esp without overriding interior CELL
+; records (an ESP overriding an interior CELL with a temp GRUP 9 can drop temporary
+; walls/floors on existing interior saves in FNV).
+;   1. Disable floating ClothesHanger (00000A8E) next to studio elevator gate (00000812).
+;   2. Rotate Generator Shed Console01STATIC (00000B5C) to yaw 180 deg west (00000B6C).
+ref rCell
+ref rLHCell
+ref rShedCell
+ref rHanger
+ref rConsole
+ref rPLWorld
+ref rCurWorld
+float fAng
+begin function {}
+    let rPLWorld := GetFormFromMod "PointLookout.esm" "00000802"
+    if eval (Player.AuxVarGetFlt "*LLRGrassOff") == 1
+        let rCurWorld := Player.GetParentWorldspace
+        if eval rPLWorld && rCurWorld && (rCurWorld != rPLWorld)
+            Console "ToggleGrass"
+            Player.AuxVarSetFlt "*LLRGrassOff" 0
+        endif
+    endif
+    let rCell := Player.GetParentCell
+    let rLHCell := GetFormFromMod "LastLightIsland.esp" "00000812"
+    let rShedCell := GetFormFromMod "LastLightIsland.esp" "00000B6C"
+    if eval rLHCell && (rCell == rLHCell)
+        let rHanger := GetFormFromMod "LastLightIsland.esp" "00000A8E"
+        if eval rHanger
+            if eval (rHanger.GetDisabled) == 0
+                rHanger.Disable 0
+            endif
+        endif
+    elseif eval rShedCell && (rCell == rShedCell)
+        let rConsole := GetFormFromMod "LastLightIsland.esp" "00000B5C"
+        if eval rConsole
+            let fAng := rConsole.GetAngle Z
+            if eval (fAng < 179) || (fAng > 181)
+                rConsole.SetAngle Z 180
+            endif
+        endif
+    endif
+    CallAfterSeconds 1.5 (CompileScript "LastLight/InteriorFix.txt") 0
+end

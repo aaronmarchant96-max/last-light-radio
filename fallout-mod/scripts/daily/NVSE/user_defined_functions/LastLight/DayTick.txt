@@ -1,0 +1,12 @@
+ref who
+begin function {}
+    let who := GetFormFromMod "LastLightIsland.esp" "00000824"
+    if eval who
+        call (CompileScript "LastLight/DayActor.txt") who 0
+    endif
+    let who := GetFormFromMod "LastLightIsland.esp" "00000825"
+    if eval who
+        call (CompileScript "LastLight/DayActor.txt") who 1
+    endif
+    CallAfterSeconds 3 (CompileScript "LastLight/DayTick.txt") 0
+end

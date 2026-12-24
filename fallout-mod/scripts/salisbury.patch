@@ -1,0 +1,123 @@
+--- a/director.py
++++ b/director.py
+@@ -111,6 +111,14 @@
+         if not path.is_file():
+             raise FileNotFoundError(path)
+         clips[i].update(start=0,length=duration,source=str(path),lead=lead)
++    spot = ROOT/'Salisbury/spot.wav'
++    laugh = ROOT/'Salisbury/chuckle.wav'
++    if spot.is_file() and laugh.is_file():
++        with wave.open(str(spot)) as recording:
++            duration = recording.getnframes()/recording.getframerate()
++        clips['ad-salisbury'] = dict(key='0',kind='ad',title='Salisbury Steak',
++            source=str(spot),start=0.,length=duration,days=0,lo=6,hi=24,
++            needs={},overlap=str(laugh))
+     return clips
+ 
+ def eligible(clip, ctx, clock, last):
+@@ -248,6 +256,7 @@
+     frank_radio.register(clips,ROOT/'Frank')
+     listener=frank_radio.Listener(play.state.parent)
+     s=restore(clips)
++    overlap=None
+     player=active=previous=None
+     last=written=travel_until=checked=0
+     ctx={}
+@@ -276,6 +285,8 @@
+                     sample=(active is not None,previous,scale)
+                 else:
+                     if last:
++                        play.stop(overlap)
++                        overlap=None
+                         play.stop(player)
+                         save(s)
+                         player=active=previous=None
+@@ -303,9 +314,13 @@
+                 ctx=context()
+                 checked=now
+             ctx['_frank_live']=listener.poll(s,clips,clock,player,active,tuned)
++            # Only a natural, tuned transition can carry Kit into the record.
++            outgoing=clips.get(s['now'],{}) if active==before and tuned else {}
+             advance(s,clips,clock,ctx,elapsed)
+             target=s['serial'] if tuned else None
+             if target!=active:
++                play.stop(overlap)
++                overlap=None
+                 play.stop(player)
+                 player=None
+                 active=target
+@@ -313,6 +328,9 @@
+                     c=clips[s['now']]
+                     print('On air',c['title'],round(s['offset'],2),flush=True)
+                     player=subprocess.Popen(command(c,s['offset']))
++                    if outgoing.get('overlap') and c['kind']=='music' and target==before+1:
++                        overlap=subprocess.Popen(['ffplay','-loglevel','error','-nodisp',
++                            '-volume','45','-autoexit',outgoing['overlap']])
+             elif player and player.poll() is not None:
+                 if player.returncode or clips[s['now']]['length']-s['offset']>1:
+                     raise RuntimeError('Premature audio exit')
+@@ -320,6 +338,7 @@
+                 save(s)
+                 written=now
+     finally:
++        play.stop(overlap)
+         play.stop(player)
+         if s['now'] in clips:
+             save(s)
+--- a/test_director.py
++++ b/test_director.py
+@@ -7,7 +7,10 @@
+ import director as d
+ 
+ clips=d.catalogue()
+-assert len(clips)==149
++assert len(clips)==150
++spot=clips['ad-salisbury']
++assert spot['kind']=='ad' and spot['length']>83 and Path(spot['overlap']).is_file()
++assert d.eligible(spot,{},12,None) and not d.eligible(spot,{},2,None)
+ from Kit31.map import talk,songs,pairs
+ for i in set(talk)|set(songs)|set(pairs)|{'0-3','0-17'}:
+     assert Path(clips[i]['source']).parent==d.ROOT/'Kit31'
+@@ -101,6 +104,7 @@
+         s['seconds']+=c['length']
+         s['offset']=c['length']
+     assert len(set(songs))==(18 if key=='0' else 10)
++    assert ('Salisbury Steak' in {title for _,title in ads})==(key=='0')
+     print('shift',key,len(songs),'music plays',len(ads),'commercials')
+ ctx=dict(verified=True,from_hour=8,until_hour=20,ferry_report='current')
+ report=clips['0-8']
+@@ -119,6 +123,34 @@
+         d.advance(item,clips,10,{},600)
+     assert s==other
+ 
++# Verify the laugh overlaps a record only on a continuous handoff.
++def check_salisbury(jump, tuned):
++    s=d.initial()
++    s.update(now='ad-salisbury',serial=4,turn=1,offset=spot['length']-.3,clock=12)
++    timer=Mock()
++    timer.time_ns.return_value=1
++    timer.monotonic.side_effect=[10,10.4,10.6]
++    travel=Mock()
++    travel.stat.return_value.st_mtime_ns=0
++    events=iter([(True,12,30),(tuned,12+jump,30),(False,12+jump,30)])
++    players=[]
++    def launch(args):
++        proc=Mock(**{'poll.return_value':None})
++        players.append((args[-1],proc))
++        return proc
++    with patch.object(d,'time',timer),patch.object(d.play,'travel',travel),patch.object(d,'save'),patch.object(d,'restore',return_value=s),patch.object(d,'read_clock',side_effect=events),patch.object(d.subprocess,'Popen',launch):
++        try:d.run()
++        except StopIteration:pass
++    assert players[0][0]==spot['source']
++    laughs=[p for file,p in players if file==spot['overlap']]
++    assert len(laughs)==int(tuned and not jump)
++    if laughs:
++        assert clips[s['now']]['kind']=='music' and len(players)==3
++        laughs[0].terminate.assert_called_once()
++check_salisbury(0,True)
++check_salisbury(1,True)
++check_salisbury(0,False)
++
+ # Simulate game heartbeat, tune away, fast travel, wait, stale heartbeat and retune.
+ def simulate():
+     starts=[]

@@ -48,6 +48,8 @@ When she recovered, Ruby simply stayed. She fit in as though she'd been travelli
 
 Years passed before Ruby chose to tell Kit part of her story. Even now, he doesn't know all of it. He has never asked her to fill in the gaps. He's happy to see her happy.
 
+Weeks after speaking again, Ruby sang along as Kit played a tune her mother used to sing. As lead singer and rhythm guitarist of [the Rubicon Ramblers](../fallout-mod/mercers.md#the-rubicon-ramblers), she learned how much it meant to have a whole camp stop and listen.
+
 Ruby keeps her service off the air. Let the player see what belonging means to her in the biscuits she makes and the welcome she gives an unexpected visitor.
 
 The [working chronology](../docs/evidence/kit-route.md#rubys-first-patrol) leaves the tribe, location and circumstances of their meeting open.
@@ -72,12 +74,10 @@ That was when she took Kit aside and suggested they give Dale the business and g
 
 - **Ontological Status (`AUTHOR-APPROVED DIRECTION`)**: Real, living human broadcaster and homestead resident alongside Kit. Do not import the imaginary-Ruby twist from the graphic novel into the mod.
 - **Daytime show** Ruby and Kit share the microphone. Kit takes *After Midnight* alone.
-- **Quest Arc (`WORKING DRAFT` -- Preferred Darker Option)**:
+- **The search for Len**
   - Ruby knew what could happen on the road. She opposed Len's ferry trip. Kit gave him permission anyway. Len was due home in two days. At the end of the fourth day Ruby broke down. The silence she and Kit had shared so easily had become unbearable.
   - While Kit spent the fourth night getting the transmitter working, Ruby was waiting for Len. On the fifth morning she became the first voice on Last Light Radio with a plea for her son.
-  - When she and Kit found a feral ghoul carrying the clicker Len used for Morse code, Ruby immediately believed she had found her son. The ghoul never sounds the clicker. Kit knows what that silence means, but he keeps it to himself.
-  - Caring for the captive creature in the homestead basement restores her cheerfulness, causing her innocent on-air remarks about looking after Len at home to turn deeply unsettling once a visitor sees the basement.
-  - Ruby turns hostile alongside Kit if the player kills the ghoul without consent. In the confrontation branch, Kit tells Ruby the truth and puts the ghoul down himself. Last Light Radio continues broadcasting. There is no farewell.
+  - Ruby is still waiting for an answer. She can tell the player how Len used his clicker and what he took on the trip.
 
 ---
 

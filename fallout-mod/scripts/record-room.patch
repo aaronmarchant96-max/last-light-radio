@@ -1,0 +1,84 @@
+--- a/RadioDominion/LastLight/director.py
++++ b/RadioDominion/LastLight/director.py
+@@ -202,6 +202,8 @@
+     for shift in ('0','1'):
+         clips[shift+'-bruce-live']=dict(key=shift,kind='music',title="I've Got One More Number",
+             source=str(path),start=0.,length=length,days=0,lo=0,hi=24,needs={'bruce':True})
++    if (ROOT/'RecordRoom/index.json').is_file():
++        artist_radio.register(clips,ROOT/'RecordRoom')
+     return clips
+ 
+ def bruce_hired(game,clock):
+@@ -353,6 +355,13 @@
+             unheard=[j for j in ready if pool[j]['title'] not in s.get('intro_heard',{})]
+             ids=unheard or ready or ids
+         i=rng.choice(ids)
++        if (kind=='music' and key=='1' and allow and
++                clips.get(s['now'],{}).get('kind')=='music' and
++                not s.get('hosted',{}).get(pool[i]['title'],False)
++                and s['count']-s.get('night_story',-100)>=4):
++            variant=artist_radio.pick(s,clips,[i],clock,ctx,rng)
++            if variant:
++                s['night_story']=s['count']
+     s.pop("cut",None)
+     s.pop("talk_start",None)
+     s.update(now=i,offset=0,serial=s['serial']+1,turn=int(kind!='music'))
+@@ -378,7 +387,9 @@
+     s['last'][i]=clock
+     s['aired'][i]=s['serial']
+     if variant:
+-        s.update(now=variant,artist_skip=1,couple_left=2)
++        s['now']=variant
++        if key=='0':
++            s.update(artist_skip=1,couple_left=2)
+         s['last'][variant]=clock
+         s['aired'][variant]=s['serial']
+ 
+--- a/RadioDominion/LastLight/artist_radio.py
++++ b/RadioDominion/LastLight/artist_radio.py
+@@ -1,4 +1,4 @@
+-"""Daytime artist links. Variants share the original song's rotation history."""
++"""Daytime and overnight artist links. Variants share the original song's rotation history."""
+ import json
+ import time
+ 
+@@ -12,6 +12,7 @@
+             raise FileNotFoundError(path)
+         clips['artist-'+name]=dict(clips[key],artist=name,record=key,source=str(path),
+                                     start=0.,length=length,lead=lead)
++        clips["artist-"+name].pop("plain",None)
+ 
+ def western(game,clock):
+     path=game/'LastLightYear.txt'
+@@ -23,7 +24,7 @@
+         return False
+ 
+ def pick(s,clips,ids,clock,ctx,rng):
+-    if not ctx.get('_tuned') or s.get('artist_skip',0):
++    if not ctx.get('_tuned') or (clock%24>=6 and s.get('artist_skip',0)):
+         return None
+     heard=s.get('artist_heard',{})
+     choices=[]
+@@ -31,6 +32,11 @@
+         name=c.get('artist')
+         if not name or c['record'] not in ids:
+             continue
++        if name.startswith('coffee') and any(
++                key.startswith('artist-coffee') and
++                (clock-when<30*24 or s['serial']-s['aired'].get(key,-200)<150)
++                for key,when in s['last'].items()):
++            continue
+         if name in WEST and not ctx.get('_western'):
+             continue
+         if name in AFTER and AFTER[name] not in heard:
+--- a/RadioDominion/LastLight/test_director.py
++++ b/RadioDominion/LastLight/test_director.py
+@@ -7,7 +7,7 @@
+ import director as d
+ 
+ clips=d.catalogue()
+-assert len(clips)==174
++assert len(clips)==183
+ for shift in '01':
+     ferry, marsh = (clips[shift+suffix] for suffix in ('-ferry','-marsh'))
+     assert ferry['performer']==marsh['performer']=='Lindon Kelly'

@@ -3,6 +3,7 @@
 Status: `UNVERIFIED` (reported `32:35` installed audio baseline and `00:00`-`06:00` switch); `WORKING DRAFT` (future nocturnal scripts)
 
 ## 1. Value
+Programming direction for the next rotation revision. Keep daytime mostly music with short presenter breaks. From midnight to six, lead with late-night AM conversation, letters, calls and occasional stories. Space a few complete records between spoken segments. Keep Wasteland Curiosities occasional. [Transition audition](../../docs/evidence/theta-sample.md).
 
 This directory holds reviewed broadcast scripts and rundowns for *After Midnight* (`00:00` to `06:00`), where Kit Mercer's reflective, dryly funny nighttime voice offers quiet companionship -- *"A little light in the darkness"* -- when the rest of the world goes still.
 

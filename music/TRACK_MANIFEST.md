@@ -3,6 +3,7 @@
 Status: `AUTHOR-APPROVED DIRECTION` (Suno source & master preservation rule); `WORKING DRAFT` / `UNVERIFIED` (unconfirmed permanent audio archive root, pending lyric/prompt text imports, and redistribution clearance)
 
 ## 1. Value
+[Lindon Kelly](../characters/lindon-kelly.md) sings two separate songs, Blackwater Ferry and The Marsh Takes. [Recording status](../docs/evidence/lindon.md).
 
 Original songs give Last Light Radio an emotional memory that outlasts any single news segment or comic page. This manifest catalogs every existing and proposed song across the project -- tracking lyrics, style prompts, Suno generation provenance, versions, rights clearance, external paths, and verified SHA-256 digests -- without copying heavy binary masters while disk headroom is constrained.
 
@@ -34,10 +35,14 @@ Original songs give Last Light Radio an emotional memory that outlasts any singl
 
 ### B. Additional Staged Original Tracks Discovered in `music-inbox/` (Preserved per Section 04)
 
+**Ricky Sparks & The Isotopes** is the approved in-world artist credit for *My Atomic Sweetheart* (`LLR-TRK-008`).
+[Buck Ramsey and the Civil Defenders](../fallout-mod/quests/yesterdays-news.md) released *Duck, Cover & Fight!* in 2063. Buck Ramsey follows it with [They Don't Make 'Em Like Me Anymore!](../docs/evidence/buck-live.md), live in Freeside in 2281. See the [working release chronology](../docs/evidence/record-chronology.md).
+
+
 | ID | Title | Lyrics / Prompt Source | Generation Tool | Staged Date | Version | Rights Status | External File Path | Verified SHA-256 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `LLR-TRK-008` | *My Atomic Sweetheart* | `ABSENT` (pending text import) | Suno (`UNVERIFIED` per-file metadata) | `2026-12-15` | Staged MP3 (`3,948,079` B; `161.7s` in `cue.txt`) | Redistribution clearance pending (`RIGHTS.md`) | `<external-games-volume>/Games/TTW/RadioDominion/music-inbox/My_Atomic_Sweetheart.mp3` | `0c5984b525c561bb3c0e3bb3b218adbe7501baed589b386d041bf9ab5581997d` |
-| `LLR-TRK-009` | *Under Forgiving Skies* | `ABSENT` (pending text import) | Suno (`UNVERIFIED` per-file metadata) | `2026-12-15` | Staged MP3 (`3,742,443` B; `153.13s` in `cue.txt`) | Redistribution clearance pending (`RIGHTS.md`) | `<external-games-volume>/Games/TTW/RadioDominion/music-inbox/Under_Forgiving_Skies.mp3` | `2f589b25ce585b9a3fa4b04e248beaf98a9c9d1c7b8b42862f06939663587a5d` |
+| `LLR-TRK-009` | *Under Forgiving Skies* | `ABSENT` (pending text import) | Gemini (confirmed by Aaron)  | `2026-12-15` | Archived, removed from both rotations. MP3 (`3,742,443` B; `153.13s` in `cue.txt`) | Redistribution clearance pending (`RIGHTS.md`) | `<external-games-volume>/Games/TTW/RadioDominion/music-inbox/Under_Forgiving_Skies.mp3` | `2f589b25ce585b9a3fa4b04e248beaf98a9c9d1c7b8b42862f06939663587a5d` |
 | `LLR-TRK-010` | *Snow on the Wasteland* | `ABSENT` (pending text import) | Suno (`UNVERIFIED` per-file metadata) | `2026-12-15` | Staged MP3 (`4,765,028` B; `198.4s` in `cue.txt`) | Redistribution clearance pending (`RIGHTS.md`) | `<external-games-volume>/Games/TTW/RadioDominion/music-inbox/Snow_on_the_Wasteland.mp3` | `b5b36277582f6209aa0d9088c893cff907a20d7c193b53df101044ee0f4ab2f8` |
 | `LLR-TRK-011` | *Kiss Me Before the Bomb Drops* | `ABSENT` (pending text import) | Suno (`UNVERIFIED` per-file metadata) | `2026-12-15` | Staged MP3 (`3,862,879` B; `160.82s` in `cue.txt`) | Redistribution clearance pending (`RIGHTS.md`) | `<external-games-volume>/Games/TTW/RadioDominion/music-inbox/Kiss_Me_Before_the_Bomb_Drops.mp3` | `e4412dc8bf3a1c5a7760fe9c77f6d40be597d577903524a85df83e1c59357447` |
 | `LLR-TRK-012` | *Duck, Cover & Fight!* | `ABSENT` (pending text import) | Suno (`UNVERIFIED` per-file metadata) | `2026-12-15` | Staged MP3 (`5,075,849` B; `211.41s` in `cue.txt`) | Redistribution clearance pending (`RIGHTS.md`) | `<external-games-volume>/Games/TTW/RadioDominion/music-inbox/Duck_Cover_and_Fight.mp3` | `ef44c6f3c5791bd9be7f94dfdb9f8867db2a0a832290c658a3f7f257ed823424` |

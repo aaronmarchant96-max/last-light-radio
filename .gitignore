@@ -84,3 +84,6 @@ unapproved/
 *.jpg
 *.jpeg
 *.webp
+
+!/fallout-mod/art/listener-wall.png
+!/fallout-mod/art/night-sheet.png

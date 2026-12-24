@@ -1,0 +1,53 @@
+ref rFadeOut
+ref rFadeIn
+ref rFromCell
+ref rPLWorld
+ref rCurWorld
+float fTries
+float fScale
+begin function {}
+    let rFromCell := Player.AuxVarGetRef "*LLRFerryFromCell"
+    let fTries := Player.AuxVarGetFlt "*LLRFerryTries"
+    if eval (Player.GetParentCell) == rFromCell
+        if eval fTries < 20
+            Player.AuxVarSetFlt "*LLRFerryTries" (fTries + 1)
+            CallAfterSeconds 0.05 (CompileScript "LastLight/FerryArrive.txt") 0
+            return
+        endif
+        Player.AuxVarSetFlt "*LLRFerryBusy" 0
+        Player.AuxVarSetFlt "*LLRFerryTries" 0
+        return
+    endif
+    let rFadeOut := GetFormFromMod "PointLookout.esm" "000110D2"
+    if eval rFadeOut
+        RemoveImageSpaceModifier rFadeOut
+    endif
+    let rFadeIn := GetFormFromMod "PointLookout.esm" "0000F9EF"
+    if eval rFadeIn
+        ApplyImageSpaceModifier rFadeIn
+    endif
+    let fScale := TimeScale
+    if eval fScale != 30
+        set TimeScale to 30
+    endif
+    SetGameHour (GameHour + 1.0)
+    if eval fScale != 30
+        set TimeScale to fScale
+    endif
+    MessageEx "An hour later..."
+    ; Guard against Gamebryo leaving LastLightIsland grass (Z=+250) cached ~1900 u
+    ; overhead in Point Lookout's sky (Z=-1640) after a direct DOOR/XTEL worldspace hop.
+    let rPLWorld := GetFormFromMod "PointLookout.esm" "00000802"
+    let rCurWorld := Player.GetParentWorldspace
+    if eval rPLWorld && (rCurWorld == rPLWorld)
+        if eval (Player.AuxVarGetFlt "*LLRGrassOff") == 0
+            Console "ToggleGrass"
+            Player.AuxVarSetFlt "*LLRGrassOff" 1
+        endif
+    elseif eval rCurWorld && ((Player.AuxVarGetFlt "*LLRGrassOff") == 1)
+        Console "ToggleGrass"
+        Player.AuxVarSetFlt "*LLRGrassOff" 0
+    endif
+    Player.AuxVarSetFlt "*LLRFerryBusy" 0
+    Player.AuxVarSetFlt "*LLRFerryTries" 0
+end

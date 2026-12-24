@@ -1,0 +1,42 @@
+--- a/RadioDominion/LastLight/director.py
++++ b/RadioDominion/LastLight/director.py
+@@ -205,11 +205,13 @@
+     if (ROOT/'RecordRoom/index.json').is_file():
+         artist_radio.register(clips,ROOT/'RecordRoom')
+     songs = ROOT / 'December18'
+-    for name, title, performer in (
+-        ('wind', "Don't Answer the Wind", 'Lindon Kelly with Debbie Miller'),
+-        ('sun', 'Somewhere the Sun Still Shines', 'The Velvet Valentines'),
++    for folder, name, title, performer in (
++        (ROOT/'Kylar', 'stanley', 'Bring Stanley Home', 'Kylar Kennedy'),
++        (ROOT/'Kylar', 'alberta', 'Raise One High, Alberta', 'Kylar Kennedy'),
++        (songs, 'wind', "Don't Answer the Wind", 'Lindon Kelly with Debbie Miller'),
++        (songs, 'sun', 'Somewhere the Sun Still Shines', 'The Velvet Valentines'),
+     ):
+-        path = songs / (name + '.wav')
++        path = folder / (name + '.wav')
+         with wave.open(str(path)) as audio:
+             length = audio.getnframes() / audio.getframerate()
+         for shift in ('0', '1'):
+--- a/RadioDominion/LastLight/test_director.py
++++ b/RadioDominion/LastLight/test_director.py
+@@ -7,7 +7,7 @@
+ import director as d
+ 
+ clips=d.catalogue()
+-assert len(clips)==188
++assert len(clips)==192
+ for shift in '01':
+     ferry, marsh = (clips[shift+suffix] for suffix in ('-ferry','-marsh'))
+     assert ferry['performer']==marsh['performer']=='Lindon Kelly'
+@@ -184,8 +184,9 @@
+             ads.append((len(songs),c['title']))
+         s['seconds']+=d.current(s,clips)['length']
+         s['offset']=d.current(s,clips)['length']
++    assert {'Bring Stanley Home', 'Raise One High, Alberta'} <= set(songs)
+     assert 'Blackwater Ferry' in songs and 'The Marsh Takes' not in songs
+-    assert len(set(songs))==(24 if key=="0" else 15)
++    assert len(set(songs))==(26 if key=="0" else 17)
+     assert ('Salisbury Steak' in {title for _,title in ads})==(key=='0')
+     print('shift',key,len(songs),'music plays',len(ads),'commercials')
+ ctx=dict(verified=True,from_hour=8,until_hour=20,ferry_report='current')

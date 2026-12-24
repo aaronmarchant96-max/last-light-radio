@@ -1,0 +1,49 @@
+--- a/director.py
++++ b/director.py
+@@ -140,7 +140,7 @@
+         kind = 'ad' if stem == 'BlamCo' else 'music'
+         clips['0-'+stem] = dict(key='0', kind=kind, title=title,
+             source=str(path), start=0., length=duration, days=0, lo=6, hi=24, needs={})
+-    road = ROOT.parent.parent/'music-inbox/Rubicon-Ramblers/That-Old-Road-OBS.flac'
++    road = ROOT.parent/'music-inbox/Rubicon-Ramblers/That-Old-Road-OBS.flac'
+     clips['0-road'] = dict(key='0', kind='music', title="That Old Road's Got Him by the Collar",
+         source=str(road), start=0., length=212.16, days=0, lo=6, hi=24, needs={})
+     path = ROOT/'Mama/Ruby-Mercer-Live.wav'
+@@ -175,7 +175,7 @@
+              and ctx.get('len_status','missing')=='missing'))}
+     rng = random.Random((s['seed']+str(s['serial'])))
+     # Only daytime records count. Reserve one song of slack for an ad collision.
+-    left=s.setdefault('couple_left',5)
++    left=min(2,s.get('couple_left',2))
+     kind = 'music'
+     if s['turn']==0:
+         if s['count'] >= s['ad_at'] and key=='0':
+@@ -218,7 +218,7 @@
+             s['couple_left']=max(0,left-1)
+     elif kind=='couple':
+         s['frank_gap']=2 if 'frank' in pool[i] else max(0,s.get('frank_gap',0)-1)
+-        s['couple_left']=rng.randint(4,7)
++        s['couple_left']=1 if 'frank' in pool[i] else rng.choice((1,2,2))
+         if pool[i].get('family'):
+             s['family_last']=clock
+     elif kind=='ad':
+--- a/test_director.py
++++ b/test_director.py
+@@ -107,7 +107,7 @@
+         if last_kind=='couple':
+             assert c['kind']=='music'
+         if c['kind']=='couple':
+-            assert last_kind=='music' and 4<=day_songs<=8
++            assert last_kind=='music' and 1<=day_songs<=3
+             intervals.add(day_songs)
+             day_songs=0
+             if i in recent:
+@@ -119,7 +119,7 @@
+             seen.add(i)
+         last_kind=c['kind']
+         s['seconds']+=c['length']
+-    assert intervals==set(range(4,9)) and len(seen)==100
++    assert intervals=={1,2,3} and len(seen)==100
+     print('Couple rotation',len(seen),'distinct, spacings',sorted(intervals),'family plays',len(stories))
+     for ctx in ({'len_status':'resolved'},{}):
+         st=d.initial()

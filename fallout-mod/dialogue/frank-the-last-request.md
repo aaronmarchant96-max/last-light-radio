@@ -52,4 +52,20 @@ RUBY: Dammit... not again.
 
 [End scene.]
 
+## The gift
+
+[After the listening scene has ended. Ruby brings out what she put away for Frank.]
+
+RUBY: We had something put aside for him.
+
+KIT: Figured he'd appreciate a little piece of home.
+
+RUBY: Kept telling him he had to come collect it himself.
+
+[Silence.]
+
+RUBY: Guess that was a foolish thing to say.
+
+KIT: ...You take it, friend.
+
 [Optional delivery and playback](../quests/frank-doyle.md#the-last-request) | [Continuity checks](../../docs/evidence/frank-ms18.md)

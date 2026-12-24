@@ -1,4 +1,10 @@
-# Fallout Mod Implementation and Verification Status
+# Fallout mod status
+
+The local Pip-Boy station runs on the development machine. A public installation package and an independent walk through midnight are pending. New regions and catalogue additions are frozen until that test passes.
+
+[Current inventory and test procedure](../docs/evidence/first-walk.md)
+
+## Historical snapshot, December 15
 
 Status: `UNVERIFIED` / `PARTIALLY VERIFIED` (updated 2026-12-15 with local TTW external audit; zero game binaries imported)
 
@@ -28,7 +34,7 @@ Mod development breaks down when planned ideas, untested installations, and play
 | **Automatic Reputation Recognition** | `WORKING DRAFT` (Unfinished) | Public reputation feed not yet connected (`station-guide.md` notes modest recognition fallback). |
 | **Daytime hosting** | `AUTHOR-APPROVED DIRECTION` | Kit and Ruby co-host. Kit hosts *After Midnight* alone. This describes the writing brief, independent of the recorded audio inventory. |
 | **Mercer Homestead Cell & NPCs** | `WORKING DRAFT` | [Point Lookout lighthouse](homestead/last-light-island.md) proposed. Landing site and playable layout remain open. |
-| **Homestead Basement Quest** | `WORKING DRAFT` (Drafted) | Len's remains and the silent ghoul (Ruling 020) (`AUTHOR-APPROVED DIRECTION`) and four-way dynamic non-essential survival recommendation (`WORKING DRAFT`) specified in [`quests/homestead-basement-quest-draft.md`](quests/homestead-basement-quest-draft.md); pending final author lock. |
+| **[Search for Len](quests/lens-last-sighting.md)** | Design only | No playable stages verified |
 
 ---
 

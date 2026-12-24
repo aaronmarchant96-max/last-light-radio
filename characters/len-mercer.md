@@ -1,6 +1,6 @@
 # Character Profile: Len Mercer
 
-Status: `AUTHOR-APPROVED DIRECTION` (separate outcomes for the book and game); `WORKING DRAFT` (Fallout basement quest mechanics)
+The book and game have separate endings. Ruling 047 governs the game.
 
 ## 1. Value
 
@@ -41,6 +41,8 @@ Kit kept the promise he made with that nod for the rest of his life. He and Ruby
 
 The [date and location](../docs/evidence/kit-route.md#lens-rescue) remain open.
 
+Ruby sang him the tune her mother had sung to her. Kit played along. It became Len's lullaby during [the caravan years](../fallout-mod/mercers.md#the-rubicon-ramblers).
+
 #### Communication
 
 Len never spoke again after the rescue. He discovered Morse code by watching Kit and tapping a pen to copy him. The family later acquired a baseball pitch counter. It became the clicker Len carried to communicate in Morse code.
@@ -55,13 +57,10 @@ He enjoys hunting and loves dogs. He has tamed some of the wild dogs on the isla
 
 #### Adult life
 
-- **Active Quest Concept (`WORKING DRAFT` -- Preferred Darker Option)**:
+Len died near the landing. Kit and Ruby are still waiting for news when the player begins the search. [The return](../fallout-mod/dialogue/lens-last-sighting.md) determines what they learn and whether the station stays on air.
+
   1. With Kit's permission and against Ruby's wishes, Len took the ferry to trade for supplies. Kit told him to stick to familiar places and return within two days. Len explored a house close to the docks but beyond earshot of his clicker. By the end of day four Ruby broke down. Kit spent the fourth night getting the transmitter working. Ruby made the first broadcast on the fifth morning, a plea for Len. The Mercers never received a reply about Len.
-  2. Kit and Ruby found a feral ghoul in an abandoned house. The ghoul had killed Len there during his detour and picked up his clicker. Ruby immediately believed it was Len. Kit knew from its complete silence that it wasn't. They brought the ghoul home to the basement.
-  3. Casual radio mentions of caring for Len at home take on disturbing weight once the player visits the homestead.
-  4. The player can later return to the abandoned house and find Len's skeleton (Ruling 020).
-- **Archived Alternative (`HISTORICAL OPTION` -- Excluded from Active Drafts)**:
-  - An earlier missing-son investigation concept (where Len was captured, enslaved, escaped, and died returning home) is preserved strictly as provenance in [`../archive/fallout-quest-missing-son-investigation.md`](../archive/fallout-quest-missing-son-investigation.md) and must never be merged with the basement feral-ghoul storyline.
+  2. The player follows his last sighting and finds a skeleton with a few belongings. A nearby ghoul has something resembling a clicker. See [the search](../fallout-mod/quests/lens-last-sighting.md).
 
 ---
 

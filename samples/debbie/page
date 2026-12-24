@@ -1,0 +1,43 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>The Blue Coat | Last Light Radio</title>
+<style>
+body{margin:0;background:#171d1e;color:#ede3cc;font:19px/1.5 Georgia,serif;border-top:5px solid #bc7640}main{max-width:680px;margin:5vh auto;padding:0 5vw}h1{font-size:clamp(38px,8vw,64px);font-weight:normal;margin:10px 0}small,b,summary{color:#e5af72;font: bold 13px/1.7 monospace;letter-spacing:1px}button{font:16px/1.45 system-ui;color:#faf1df;text-align:left;background:#252f30;border:1px solid #586667;padding:12px 16px;border-radius:5px;cursor:pointer;margin:4px 4px 4px 0}#options button{display:block;width:100%;border-left:3px solid #d99551}button:hover,button:focus{background:#364548}details{margin-top:30px;padding:20px 0;border-top:1px solid #586667}summary{cursor:pointer}#result{color:#b5c7c3}#story p{margin:14px 0}#story p:last-child{margin-bottom:24px}
+</style>
+<main><small>LAST LIGHT RADIO / FIELD DIALOGUE / DRAFT</small><h1>The Blue Coat</h1>
+<small>DEBBIE MILLER &nbsp; / &nbsp; NORTH GATE</small>
+<section aria-live=polite id=story></section><div id=options></div><p id=result></p>
+<button id=back>Back one choice</button><button id=reset>Start over</button>
+<details><summary>AMBIENT LINES / TEST THE GATE</summary><p>Each approach represents another visit. Debbie lets most people pass in silence. Choose a situation to preview her lines.</p><div id=events></div><p aria-live=polite id=last></p><button id=forty>Simulate 40 approaches</button><div id=history></div></details></main>
+<script>
+const tree=TREE_DATA;
+const $=id=>document.getElementById(id);
+let stack=[tree];
+function button(box,text,action){let b=document.createElement('button');b.textContent=text;b.onclick=action;$(box).append(b)}
+function draw(){
+ const n=stack.at(-1);$('story').replaceChildren();$('options').replaceChildren();
+ for(const line of n.lines){let p=document.createElement('p');if(line.startsWith('DEBBIE: ')){let b=document.createElement('b');b.textContent='DEBBIE  ';p.append(b,line.slice(8))}else p.textContent=line;$('story').append(p)}
+ for(const [label,next] of n.options)button('options',label,()=>{stack.push(next);draw()})
+ $('result').textContent=(n.options.length?'':'End of encounter. ')+(n.caps?'Caps '+(n.caps>0?'+':'')+n.caps:'');
+ $('back').disabled=stack.length===1;
+}
+$('back').onclick=()=>{stack.pop();draw()};$('reset').onclick=()=>{stack=[tree];draw()};draw();
+const bank={
+'Passing by':['Mind that nail.','Go ahead.','Latch sticks. Lift it a little.','Watch your sleeve on that wire.','Gate opens out.','Take the dry side.','Keep the middle clear.','Go on through.'],
+'Wagon arriving':['Let the team through.','Wheel to your left.','Easy on that brake.','Give her room to turn.','Hold the gate a second.'],
+'Changing guard':['Pencil is in the book.','Your coffee is under the tin.','Two wagons still out.','I oiled that hinge.','Count the keys.'],
+'Weapon drawn':['Muzzle down.','Off the trigger.','Put it away.','Careful where you point that.']
+};
+function visit(state,event){
+ state.n++;
+ if(state.n<state.next)return '';
+ const recent=state.recent.slice(-Math.min(6,bank[event].length-1));const pool=bank[event].filter(s=>!recent.includes(s));
+ if(!pool.length)return '';
+ const line=pool[Math.floor(Math.random()*pool.length)];
+ state.recent=[...state.recent,line].slice(-6);
+ state.next=state.n+4+Math.floor(Math.random()*4);
+ return line;
+}
+const fresh=()=>({n:0,next:1,recent:[]});
+let state=fresh();
+for(const event of Object.keys(bank))button('events',event,()=>{$('last').textContent=state.n+1+' / '+(visit(state,event)||'[Silence]')});
+$('forty').onclick=()=>{const s=fresh(),log=[];for(let i=1;i<=40;i++){let t=visit(s,'Passing by');if(t)log.push(i+' / '+t)}$('history').innerText=log.join('\n')+'\n'+(40-log.length)+' quiet visits.'};
+</script></html>

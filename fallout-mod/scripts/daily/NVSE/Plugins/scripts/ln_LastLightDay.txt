@@ -1,0 +1,5 @@
+; Test profile only. Capture runtime indices rather than assuming disk order.
+if IsModLoaded "LastLightIsland.esp"
+    WriteStringToFile "LLRDayTest.log" 1 "%rLOAD %.6f island %g studio %g visit %g ferry %g%r" GameDaysPassed (GetModIndex "LastLightIsland.esp") (GetModIndex "LLRStudio.esp") (GetModIndex "LLRKitVisit.esp") (GetModIndex "LLRIslandFerry.esp")
+    CallAfterSeconds 3 (CompileScript "LastLight/DayTick.txt") 0
+endif

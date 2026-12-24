@@ -1,0 +1,59 @@
+--- a/RadioDominion/LastLight/director.py
++++ b/RadioDominion/LastLight/director.py
+@@ -189,8 +189,20 @@
+         if path.is_file():
+             clips['1-'+name] = dict(key='1', kind='music', title=title, source=str(path),
+                                      start=0., length=frames/44100, days=0, lo=0, hi=6, needs={})
++    path=ROOT/'Bruce/one-more-number.wav'
++    with wave.open(str(path)) as audio:
++        length=audio.getnframes()/audio.getframerate()
++    for shift in ('0','1'):
++        clips[shift+'-bruce-live']=dict(key=shift,kind='music',title="I've Got One More Number",
++            source=str(path),start=0.,length=length,days=0,lo=0,hi=24,needs={'bruce':True})
+     return clips
+ 
++def bruce_hired(game,clock):
++    from purity_radio import read
++    load=read(game/'LastLightFrank.txt',clock)
++    report=read(game/'LastLightBruce.txt',clock)
++    return bool(load and report and load[0]==report[0] and report[1])
++
+ def current(s,clips):
+     c=clips[s['now']]
+     return c.get(s.get('cut'),c)
+@@ -243,6 +255,8 @@
+         return False
+     if last is not None and (clip['days']=='once' or (clip['days']>0 and clock-last < 24*clip['days'])):
+         return False
++    if 'bruce' in clip['needs']:
++        return ctx.get('_bruce') is True
+     if 'frank' in clip:
+         return ctx.get('_frank_live') is True
+     if not clip['needs']:
+@@ -269,6 +283,7 @@
+         return
+     key = '1' if clock%24 < 6 else '0'
+     pool = {i:c for i,c in clips.items() if 'artist' not in c and c['key']==key and
++            ('bruce' not in c['needs'] or not 6<=clock%24<18) and
+             eligible(c,ctx,clock,s['last'].get(i)) and
+             (not c.get('family') or (clock-s.get('family_last',-math.inf)>=21*24
+              and ctx.get('len_status','missing')=='missing'))}
+@@ -492,6 +507,7 @@
+                 ctx=context()
+                 ctx['_western']=artist_radio.western(play.state.parent,clock)
+                 checked=now
++            ctx['_bruce']=bruce_hired(play.state.parent,clock)
+             ctx['_tuned']=tuned
+             ctx['_frank_live']=listener.poll(s,clips,clock,player,active,tuned)
+             ctx['_water']=water.poll(s,clips,clock,player,active,tuned)
+--- a/RadioDominion/LastLight/test_director.py
++++ b/RadioDominion/LastLight/test_director.py
+@@ -7,7 +7,7 @@
+ import director as d
+ 
+ clips=d.catalogue()
+-assert len(clips)==170
++assert len(clips)==172
+ assert not any(c['title']=='Under Forgiving Skies' for c in clips.values())
+ assert all(c['title'] != 'My Atomic Sweetheart' for c in clips.values())
+ for retired in ('0-30','1-7','0-12'):

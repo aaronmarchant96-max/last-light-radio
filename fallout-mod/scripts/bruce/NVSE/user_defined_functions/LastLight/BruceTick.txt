@@ -1,0 +1,12 @@
+int iToken
+int iHired
+begin function {}
+    let iToken := Player.AuxVarGetFlt "*LLRFrankLoad"
+    if iToken > 0
+        let iHired := 0
+        if VMSTopsTalentPool.BruceRecruited >= 1
+            let iHired := 1
+        endif
+        WriteStringToFile "LastLightBruce.txt" 0 "%.0f %g 0 %.6f" iToken iHired GameDaysPassed
+    endif
+end

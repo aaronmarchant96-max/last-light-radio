@@ -1,0 +1,63 @@
+--- a/director.py
++++ b/director.py
+@@ -269,6 +269,15 @@
+             kdlen = audio.getnframes() / audio.getframerate()
+         clips['0-14'].update(source=str(kiss_day), start=0.0, length=kdlen,
+             performer='Danny Dean & The Sundowners')
++    # One shared history entry keeps the station break on a single cooldown.
++    path=ROOT/'KeepingTrack/keeping-track.wav'
++    if path.is_file():
++        with wave.open(str(path)) as recording:
++            assert recording.getparams()[:3]==(1,2,24000)
++            length=recording.getnframes()/recording.getframerate()
++        clips['id-keeping-track']=dict(key='0',both_shifts=True,kind='ident',
++            title='Kit - Keeping Track',start=0.0,length=length,
++            days=1,lo=0,hi=24,needs={},source=str(path))
+     return clips
+ 
+ def bruce_hired(game,clock):
+@@ -356,7 +365,7 @@
+         s['aired'][i]=s['serial']
+         return
+     key = '1' if clock%24 < 6 else '0'
+-    pool = {i:c for i,c in clips.items() if 'artist' not in c and c['kind'] not in ('serial','letter') and c['key']==key and
++    pool = {i:c for i,c in clips.items() if 'artist' not in c and c['kind'] not in ('serial','letter') and (c['key']==key or c.get('both_shifts')) and
+             i not in ('0-marsh','1-marsh') and  # Alternate Blackwater Ferry take, including its artist intro.
+             ('bruce' not in c['needs'] or not 6<=clock%24<18) and
+             eligible(c,ctx,clock,s['last'].get(i)) and
+--- a/test_director.py
++++ b/test_director.py
+@@ -7,7 +7,23 @@
+ import director as d
+ 
+ clips=d.catalogue()
+-assert len(clips)==196
++assert len(clips)==197
++ident=clips['id-keeping-track']
++assert ident['kind']=='ident' and ident['both_shifts'] and 10<ident['length']<35
++assert not d.eligible(ident,{},25,23) and d.eligible(ident,{},47,23)
++for hour in (2,12,21):
++    state=d.initial()
++    state.update(now='0-3' if hour>=6 else '1-4',turn=0,couple_left=2)
++    for name,block in clips.items():
++        if block['kind']=='ident' and name!='id-keeping-track':
++            state['last'][name]=hour-1
++            state['aired'][name]=0
++    d.choose(state,clips,hour,{})
++    assert state['now']=='id-keeping-track'
++    assert d.command(ident,0)[-1]==ident['source']
++    d.advance(state,clips,hour,{},ident['length']+.01)
++    assert clips[state['now']]['kind']=='music'
++print('PASS Keeping Track at 02, 12 and 21, cooldown and return to music')
+ assert clips['1-lighthouse']['lo']==0 and clips['1-lighthouse']['hi']==6 and clips['1-lighthouse']['key']=='1'
+ assert Path(clips['1-sun']['source']).name=='sun-night-shellac.wav'
+ assert Path(clips['0-sun']['source']).name=='sun.wav'
+@@ -185,7 +201,7 @@
+     for n in range(1000):
+         d.advance(s,clips,hour+24*(n//25),{},0)
+         c=clips[s['now']]
+-        assert c['key']==key and not c['needs']
++        assert (c['key']==key or s['now']=='id-keeping-track') and not c['needs']
+         if c['kind']=='music':
+             assert c['title'] not in songs[-window:]
+             songs.append(c['title'])

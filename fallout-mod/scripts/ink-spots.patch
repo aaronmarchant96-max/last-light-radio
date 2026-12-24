@@ -1,0 +1,49 @@
+--- a/RadioDominion/LastLight/director.py
++++ b/RadioDominion/LastLight/director.py
+@@ -178,6 +178,17 @@
+         c['closing']=True
+         c['lead']=12.65+.48
+         c['plain']=dict(c,start=c['lead'],length=c['length']-c['lead']-13.75-.75)
++    # Use the locally installed TTW music. Lengths are decoded 44.1 kHz frames.
++    licensed = Path('mods/Tale of Two Wastelands/sound/songs/radio/licensed')
++    for name, title, frames in (
++        ('inkspots_idont', "I Don't Want to Set the World on Fire", 8123904),
++        ('inkspots_maybe', 'Maybe', 7511040),
++        ('ellafitzgerald_into', 'Into Each Life Some Rain Must Fall', 8240256),
++    ):
++        path = licensed / f'mus_{name}.mp3'
++        if path.is_file():
++            clips['1-'+name] = dict(key='1', kind='music', title=title, source=str(path),
++                                     start=0., length=frames/44100, days=0, lo=0, hi=6, needs={})
+     return clips
+ 
+ def current(s,clips):
+--- a/RadioDominion/LastLight/test_director.py
++++ b/RadioDominion/LastLight/test_director.py
+@@ -7,7 +7,7 @@
+ import director as d
+ 
+ clips=d.catalogue()
+-assert len(clips)==167
++assert len(clips)==170
+ assert not any(c['title']=='Under Forgiving Skies' for c in clips.values())
+ assert all(c['title'] != 'My Atomic Sweetheart' for c in clips.values())
+ for retired in ('0-30','1-7','0-12'):
+@@ -161,7 +161,7 @@
+ for k in '01':
+     pieces=sorted((c['start'],c['start']+c['length']) for c in clips.values() if c['key']==k and 'source' not in c)
+     assert all(a[1]<=b[0] for a,b in zip(pieces,pieces[1:]))
+-for hour,key,window in ((12,'0',12),(2,'1',8)):
++for hour,key,window in ((12,'0',12),(2,'1',11)):
+     s=d.initial()
+     s['seed']='test'
+     songs=[]
+@@ -179,7 +179,7 @@
+             ads.append((len(songs),c['title']))
+         s['seconds']+=d.current(s,clips)['length']
+         s['offset']=d.current(s,clips)['length']
+-    assert len(set(songs))==(22 if key=='0' else 10)
++    assert len(set(songs))==(22 if key=='0' else 13)
+     assert ('Salisbury Steak' in {title for _,title in ads})==(key=='0')
+     print('shift',key,len(songs),'music plays',len(ads),'commercials')
+ ctx=dict(verified=True,from_hour=8,until_hour=20,ferry_report='current')

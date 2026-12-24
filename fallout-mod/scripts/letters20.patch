@@ -1,0 +1,89 @@
+--- a/director.py
++++ b/director.py
+@@ -123,6 +123,11 @@
+         if not path.is_file():
+             raise FileNotFoundError(path)
+         clips[i].update(start=0,length=duration,source=str(path),lead=lead)
++    # Ruby owns the mailbag. Keep the old Kit master intact for rollback.
++    path=ROOT/'Letters/tracks.wav'
++    with wave.open(str(path)) as audio:
++        clips['0-21'].update(source=str(path),length=audio.getnframes()/audio.getframerate(),
++                             presenter='Ruby Mercer')
+     spot = ROOT/'Salisbury/spot.wav'
+     if spot.is_file():
+         with wave.open(str(spot)) as recording:
+@@ -311,7 +316,7 @@
+         s['aired'][i]=s['serial']
+         return
+     key = '1' if clock%24 < 6 else '0'
+-    pool = {i:c for i,c in clips.items() if 'artist' not in c and c['kind']!='serial' and c['key']==key and
++    pool = {i:c for i,c in clips.items() if 'artist' not in c and c['kind'] not in ('serial','letter') and c['key']==key and
+             i not in ('0-marsh','1-marsh') and  # Alternate Blackwater Ferry take, including its artist intro.
+             ('bruce' not in c['needs'] or not 6<=clock%24<18) and
+             eligible(c,ctx,clock,s['last'].get(i)) and
+@@ -417,25 +422,40 @@
+         s['aired'][variant]=s['serial']
+ 
+ def register_theta(clips,folder):
++    path=ROOT/'Letters/eddie.wav'
++    with wave.open(str(path)) as audio:
++        clips['letter-eddie']=dict(kind='letter',key='0',start=0.,source=str(path),
++            title='Letters from the Wasteland - A Letter for Eddie',presenter='Ruby Mercer',
++            length=audio.getnframes()/audio.getframerate(),needs={})
+     for part in (1,2,3):
+         path=folder/(str(part)+'.wav')
+         with wave.open(str(path)) as audio:
+             duration=audio.getnframes()/audio.getframerate()
+-        clips[f'theta-{part}']=dict(kind='serial',part=part,key='1',start=0.,
++        clips[f'theta-{part}']=dict(kind='serial',part=part,key='1',start=0.,presenter='Kit Mercer',
+             title=f'The Theta Signal - Part {part}',source=str(path),length=duration,needs={})
+ 
+ def theta_boundary(s,clips,clock,ctx):
+     previous=clips[s['now']]
++    if previous['kind']=='letter':
++        s['eddie_letter_at']=clock
++        s['theta_after']=max(s.get('theta_after',0),clock+14*24)
++        return False
+     if previous['kind']=='serial':
+         part=previous['part']
+         s['theta_next']=part%3+1
+         if part==3:
+             s['theta_after']=clock+7*24
+         return False
+-    if (previous['kind']!='music' or not ctx.get('_tuned') or ctx.get('_water')
+-            or 5<=clock%24<22 or clock<s.get('theta_after',0)):
++    if previous['kind']!='music' or not ctx.get('_tuned') or ctx.get('_water'):
+         return False
+-    key="theta-"+str(s.get('theta_next',1))
++    part=s.get('theta_next',1)
++    if (6<=clock%24<12 and part==1 and 'theta_resume' not in s
++            and 'eddie_letter_at' not in s and not s['turn']):
++        key='letter-eddie'
++    elif 5<=clock%24<22 or clock<s.get('theta_after',0):
++        return False
++    else:
++        key='theta-'+str(part)
+     if key not in clips:
+         return False
+     s.pop('cut',None)
+@@ -448,6 +468,9 @@
+             (not ctx.get('_tuned') or (ctx.get('_clock_jump') and 5<=clock%24<22))):
+         s['theta_resume']=s['offset']
+         s['now']=None
++    if s['now']=='letter-eddie' and not ctx.get('_tuned'):
++        # An interrupted appeal can air again on a later morning music boundary.
++        s['now']=None
+     s['clock']=clock
+     if s['now'] and clips[s['now']]['needs'] and not eligible(clips[s['now']],ctx,clock,None):
+         s['now']=None
+--- a/test_director.py
++++ b/test_director.py
+@@ -93,7 +93,7 @@
+ assert spot['kind']=='ad' and spot['length']>83 and 'overlap' not in spot
+ assert d.eligible(spot,{},12,None) and not d.eligible(spot,{},2,None)
+ from Kit31.map import talk,songs,pairs
+-for i in (set(talk)|set(songs)|set(pairs)|{'0-3','0-17'})-d.RETIRED:
++for i in (set(talk)|set(songs)|set(pairs)|{'0-3','0-17'})-d.RETIRED-{'0-21'}:
+     assert Path(clips[i]['source']).parent==d.ROOT/'Kit31'
+ old=d.initial()
+ for tick in range(500):

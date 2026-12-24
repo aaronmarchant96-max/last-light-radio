@@ -1,0 +1,4 @@
+ref marker
+begin function {marker}
+    WriteStringToFile "LastLightPortableTravel.txt" 0 "travel"
+end

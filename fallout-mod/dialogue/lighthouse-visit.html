@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Last Light Radio | A visitor at the lighthouse</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d110e;color:#e7e4d3;font:16px system-ui}
+main{width:min(100%,1160px);margin:auto;padding:1em}
+header,footer{display:flex;flex-wrap:wrap;align-items:center;gap:1em;color:#c5cabb;font-size:.87em}
+header{padding:0 0 1em}strong{margin-right:auto;letter-spacing:.13em;color:#eee6cc}
+button,select{font:inherit;color:inherit;background:#1b231e;border:1px solid #566355;padding:.32em .65em;cursor:pointer}
+section{position:relative;overflow:hidden;aspect-ratio:16/9;background:radial-gradient(at 54% 20%,#575741,#191a14 70%);color:#55ff96;text-shadow:1px 2px 3px #000;font: bold clamp(16px,1.85vw,22px)/1.2 'Liberation Sans Narrow','Arial Narrow',sans-serif}
+#scene{position:absolute;inset:0;background:url("LLR-Kit-Conversation.png") 51% 20%/146% auto no-repeat}
+#scene:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 37%,#060903bb 65%,#040805 89%)}
+#scene.ruby{background:radial-gradient(ellipse at 58% 15%,#8e6641,#282013 58%,#0a100d)}
+#name{position:absolute;top:14%;right:6%;letter-spacing:.04em}
+#panel{position:absolute;bottom:6%;left:19%;width:62%}
+#words{padding:.5em .6em;margin:0 0 .45em;background:#060b07ad}
+#list{border-block:1px solid #51d27b99;padding:.16em 0}
+#list button{display:block;text-align:left;width:100%;background:transparent;border:1px solid transparent;padding:.22em .52em;text-shadow:inherit;outline:none}
+#list button.used{color:#67ad81}
+#list button.active{ background:#073c24ad;border-color:#5aff96;color:#89ffb0;box-shadow:0 0 4px #34ee7a55}
+footer{padding:.8em 0;justify-content:space-between}
+details{font-size:.9em;color:#c5cabb}summary{cursor:pointer}p{max-width:72ch}
+@media(max-width:870px){main{padding:.5em}section{aspect-ratio:auto;min-height:560px;display:flex;align-items:end}#panel{position:relative;width:96%;left:2%;bottom:0;margin:170px 0 20px}#scene{background-size:auto 540px}#scene:after{background:linear-gradient(transparent 120px,#070c08 322px)}#name{top:6%}}
+</style>
+<main>
+<header><strong>LAST LIGHT RADIO</strong>
+<label>Visit <select id="time"><option>Day</option><option>After midnight</option></select></label>
+<label>Repair <select id="repair"><option>25</option><option selected>50</option></select></label>
+<label>Guns <select id="guns"><option selected>25</option><option>60</option></select></label>
+<button id="restart">Restart visit</button></header>
+<section><div id="scene"></div><div id="name"></div><div id="panel">
+<p id="words" aria-live="polite"></p><div id="list"></div></div></section>
+<footer><span>Up / Down to choose &nbsp; Enter to speak &nbsp; 1-5 for a quick reply</span><span>Conversation draft &nbsp; / &nbsp; Text only</span></footer>
+<details><summary>Conversation history</summary><div id="history"></div></details>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const leave=["I'll let you get back to it.","bye"]
+const sit=["Mind if I just sit here a while?","sit"]
+const gentle=["I'll give you some time.","space"]
+const gun=["That .44 got a name?","gun"]
+const signal=["You reaching anybody with that aerial?","signal"]
+const heard=["I know that voice. You're the one who does After Midnight.","air"]
+const chair=["That chair took a pretty good chunk out of my shin.","chair"]
+const family=["Just you and Ruby out here?","home"]
+const paper=["You got a picture of him?","paper"]
+const back=["Can I ask you something else?","back"]
+const end=["[Leave]","out"]
+const offer=["I'll ask around at the landing. No promises.","offer"]
+const nodes={
+ day:["Well, come on in. Kit Mercer. I'd offer you a chair, but I see you've already met the one Ruby keeps in the middle of the floor.",chair,heard,family,gun,leave],
+ night:["Easy on that bottom step, friend. Ruby's asleep. You want some coffee?",["Black. And keep pouring.","coffee"],["No thanks. I'm trying to quit shaking.","shake"],heard,sit,leave],
+ coffee:["Say when. ... Friend, if I keep pouring, you're gonna have to drink some of it off the table.",["When.","when"],["You always up this late?","late"],signal,leave],
+ when:["Well, hell. There goes tomorrow's paper.",["Anything important on it?","names"],back,sit],
+ shake:["Then you might want to put a little distance between yourself and the spoon. It's been standing up in there since ten.",["I listen to you when I can't sleep.","late"],family,sit],
+ chair:["You ought to see what it did to my marriage when I tried to move it.",["I'm starting to see why you work nights.","late"],["Which one of you put it there, really?","blame"],gun,leave],
+ blame:["I did. Ruby likes to sit where she can watch the ferry. One of these days I'll learn to walk around it.",["Who does she watch for?","len"],["Leave it where it is.","respect"],back],
+ respect:["That's the way I'm leaning.",sit,back,leave],
+ air:["I am. Little taller on the radio, ain't I?",["Better looking, too.","looks"],["You got me through a long walk once.","walk"],["I've been meaning to complain about the reception.","signal"],leave],
+ looks:["Son of a bitch. I knew we ought to have kept the door locked.",["How'd you talk Ruby into letting you stay?","band"],gun,sit,leave],
+ walk:["Where were you headed?",["Home. Took me a while to find it.","homeward"],["Away. That was the important part.","away"],["I was following your signal.","signal"],["I'd rather keep that to myself.","respect"]],
+ away:["I know a little something about putting a hill between you and a place. You want me to leave your name off the air?",["Please. Nobody needs to know I was here.","private"],["Depends. Who's asking?","names"],leave],
+ private:["Far as anybody's concerned, I spent the evening losing at solitaire.",["You can lose at solitaire?","cards"],family,sit,leave],
+ cards:["Against Ruby's deck? Every damn time.",back,sit,leave],
+ homeward:["Well, I'm glad you got there. We get a lot of letters that stop just shy of that part.",["Whose letters?","names"],family,sit],
+ late:["When I was a kid I'd spot a fire across the flats and wonder who was sitting there. These days I get to hear back.",["Anybody ever write in about me?","names"],["Tonight it's just me, Kit.","quiet"],signal,leave],
+ quiet:["Well then. I reckon I can quit hollering.",sit,back,leave],
+ band:["I played guitar. Ruby sang lead. First place we played, they paid us in eggs.",["How many eggs?","eggs"],["You two ever play on the air?","song"],back],
+ eggs:["Six. Seven if you count the one they threw.",["I'd have paid a dozen to see that.","song"],back,leave],
+ song:["Sometimes. If Ruby tells you she needs a little persuading, that's your cue to get her a stool.",family,sit,leave],
+ signal:["Most places. There's a stretch down by the ferry where I sound like I'm talking through a tin can.",["repair","repair"],["I thought that was just your voice.","looks"],["Why's the ferry so important?","len"],back,leave],
+ fix:["Well, I'll be. I've been up that mast twice. Never once thought to check where the line comes through the sill.",["I'll put a drip loop in it before I go.","loop"],["That's going to cost you a cup of coffee.","coffee"],back,leave],
+ loop:["There's a screwdriver by the window. Hold on, I'll get the light.",["[Rehang the feed line.]","done"],["On second thought, let's leave it alone.","back"]],
+ done:["Hear that? That's the first time I've heard the dock bell on the return set without that buzz under it.",["Let's leave it on a minute.","sit"],family,leave],
+ miss:["That's a clothesline. You can try it, but I reckon Ruby's got plans for those sheets.",["Fine. Tell her I fixed the dryer.","dryer"],["I should probably leave it alone.","back"],leave],
+ dryer:["I'll put your name in for the next load.",family,sit,leave],
+ gun:["Last Call. Ruby named it. Said if I ever had to use it, I'd best have tried every other way of getting somebody's attention.",["guns","guns"],["I'd have gone with Final Notice.","notice"],["You expecting trouble?","trouble"],back,leave],
+ scope:["I keep both eyes open. ... Go ahead. Take your time with that one.",["I walked right into that.","wink"],["So did you, by the look of it.","sharp"],["I'll leave it alone.","back"]],
+ wink:["Been waiting three weeks to use it.",sit,back,leave],
+ sharp:["That's about as much fun as we're gonna have with that.",["Fair enough.","back"],leave],
+ novice:["You pull that trigger twice, you'll get two holes. You're welcome to count 'em from behind me.",["I'll take your word for it.","back"],leave],
+ notice:["That's the frying pan.",["Now I'm afraid to ask about the chair.","chair"],back,leave],
+ trouble:["Every time I see a stranger come up that pier. Most times I'm wrong.",["Good instincts. Terrible manners.","looks"],family,leave],
+ home:["Ruby and me, these days. When we came here I saw a place to put an aerial. Ruby saw room for a boy's bed.",["What happened to the boy?","len"],["Sounds like Ruby got the better view.","view"],["None of my business. Sorry.","respect"],sit],
+ len:["Len. Our son. I told him he could take the ferry over for supplies. Two days, I said. Fourth night, I got that transmitter working.",["You were trying to reach him.","first"],["What would I look for if I saw him?","identify"],["You sent him over there alone?","alone"],["[Wait for Kit to go on.]","wait"],["I'm sorry, Kit. I'll give you some room.","space"]],
+ alone:["I did. I've had plenty of time to come up with other answers. That's the one that sticks.",["I shouldn't have put it like that.","wait"],paper,gentle],
+ first:["Ruby went on at daylight. Asked anybody who'd seen our boy to get word to us.",["Did anybody answer?","lists"],paper,["You don't have to finish.","wait"],gentle],
+ wait:["... You know what I miss? Being halfway through a song and hearing him tap out a better ending.",["Tap it out how?","identify"],paper,sit,leave],
+ identify:["He talks with his hands. Little baseball counter, thumb on the lever. If he starts clicking at you, give him time. He's spelling it out.",["Morse. I can write it down.","morse"],paper,offer,["I can't take this on.","decline"]],
+ morse:["Leave a space when he stops. He gets put out if you run his words together.",paper,offer,leave],
+ lists:["Nobody had news of Len. They had names of their own. Pretty soon Ruby was reading off both sides of the paper.",["Who reads the names back to Ruby?","care"],paper,sit,leave],
+ care:["I do. She'll catch a wrong vowel from clear across the kitchen.",offer,sit,leave],
+ paper:["Closest thing we've got handy is an old ferry schedule. Here, turn it over.",["He drew that little dog on the pier?","dog"],offer,["I can't take this on.","decline"]],
+ dog:["He drew that dog every time. Same spot, right where the boat comes in.",offer,["Can I talk to Ruby about him?","askRuby"],["I can't take this on.","decline"]],
+ decline:["All right. I appreciate you telling me straight.",sit,gentle],
+ offer:["If you find out anything, come to the kitchen door. I'd just as soon hear it before the microphone does.",["I'll come straight to you.","space"],["Is Ruby around?","askRuby"]],
+ askRuby:["Best catch her in the kitchen when she has a minute. Let her tell it her way.",leave],
+ back:["Sure. What's on your mind?",heard,family,signal,gun,leave],
+ sit:["That chair by the stove's the good one. I'll put another record on.",end],
+ space:["Thank you. Pull that door to on your way out, would you?",end],
+ bye:["Take care going down that pier. Third board from the end's got a little ambition.",end],
+ ruby:["If you're looking for coffee, honey, it's his turn.",["Kit says you left that chair in the way.","rch"],["What was it like going on the air that first morning?","rin"],["I'll come back later.","out"]],
+ rch:["That man moved it there himself. Tell him my shins are still waiting for an apology.",["I knew it.","rbye"],["What was it like going on the air that first morning?","rin"],end],
+ rlen:["He could be a terrible little sneak. You could always tell when he was up to something. Kit would be trying awful hard to keep a straight face.",["What made him laugh?","rlaugh"],["I'd like to know what he drew.","rdog"],["Take your time.","rwait"],end],
+ rlaugh:["Kit trying to whistle with a mouthful of crackers. First time was an accident. After that I had to start hiding the tin.",["I'd have paid to see that.","rbye"],["Tell me about his drawings.","rdog"],end],
+ rdog:["You see that dog there on the timetable? One day I asked him who it belonged to. He tapped out, 'Whoever gets off first.'",["I'm glad I asked.","rbye"],end],
+ rwait:["Thank you, honey. Let me get the tin down. There's a drawing in here somewhere.",["Can I see it?","rdog"],end],
+ rbye:["You come back when you can stay awhile.",end],
+ names:["Folks write in looking for somebody. We read the names over the air. That's how this whole business got started.",["Who were you looking for?","len"],["Leave my name out of it, would you?","private"],sit,leave],
+ view:["She did. Still does. You can see the ferry from that chair.",["Who does she watch for?","len"],back,sit],
+ rin:["I had our boy's name written out in big letters. Like I might forget it.",["What was he like?","rlen"],["You don't have to say any more.","rwait"],end],
+ buzz:["Oh, he will. I'm gonna wait till he's on the air to ask him for it.",["I'd better tune in.","rbye"],end],
+ ferry:["I do. Len and I used to see who could spot it first. I never once beat him.",["What was he like?","rlen"],end]
+}
+const checks={
+ repair:[40,["Rain's following the feed line right into that splice.","fix"],["String up some more wire. That ought to do it.","miss"]],
+ guns:[45,["That scope's got a narrow field of view. How do you pick up a moving target?","scope"],["So that's a double-action. Fires twice, right?","novice"]]
+}
+const memory=new Set(),seen=new Set()
+let current,options,selected
+function choices(key,stats){
+ return nodes[key].slice(1).map(([text,id])=>{
+  if(checks[id]){
+   const [min,pass,fail]=checks[id],v=stats[id],ok=v>=min
+   const [line,to]=ok?pass:fail
+   return ['['+id[0].toUpperCase()+id.slice(1)+' '+(ok?'':v+'/')+min+'] '+line,to]
+  }
+  return [text,id]
+ }).filter(([,id])=>!(memory.has('done')&&id==='signal')&&!(memory.has('offer')&&id==='offer'))
+}
+function spoken(id){
+ if(id==='ruby'){
+  if(memory.has('offer'))return "Kit says you're going down to the landing. Before you do, there's something I want you to see."
+  if(memory.has('done'))return "Did you fix that buzz? Kit's been blaming my sewing machine since April."
+  if(memory.has('blame'))return "He finally admitted it was his chair? Honey, sit down. I need the exact words."
+  if(memory.has('coffee'))return "I knew he'd give you the last cup. Here, I saved you a biscuit."
+ }
+ if(id==='day'||id==='night'){
+  if(memory.has('private'))return "Well, look who isn't here. Come on in."
+  if(memory.has('offer'))return "Come on in. I'll shut the mike off."
+  if(memory.has('done'))return "Still coming in clear at the dock. Good to see you."
+ }
+ return nodes[id][0]
+}
+function log(s,text){
+ const p=document.createElement('p');p.textContent=s+'   '+text;$('history').append(p)
+}
+function focusLine(i){
+ selected=(i+options.length)%options.length
+ $('list').children[selected].focus({preventScroll:true})
+}
+function show(id){
+ const night=$('time').selectedIndex===1
+ current=id
+ const ruby=['ruby','rch','rin','rlen','rdog','rlaugh','rwait','rbye','buzz','ferry'].includes(id)
+ $('scene').className=ruby?'ruby':''
+ $('name').textContent=id==='out'?'':ruby?'Ruby Mercer':'Kit Mercer'
+ if(id==='out'){
+  $('words').textContent='Outside the lighthouse'
+  options=[["Talk to Kit again.",night?'night':'day'],[night?"Come back in the morning to talk to Ruby.":"Talk to Ruby.","ruby"]]
+ }else{
+  const line=spoken(id);$('words').textContent=line;log($('name').textContent,line)
+  options=choices(id,{repair:+$('repair').value,guns:+$('guns').value})
+  if((id==='day'||id==='night')&&line!==nodes[id][0])options=[heard,family,gun,sit,leave]
+  if(['wait','morse','care','askRuby','offer'].includes(id))options=options.map(x=>x===leave?gentle:x)
+  if(id==='ruby'&&memory.has('coffee')&&!['offer','done','blame'].some(x=>memory.has(x)))options=[["I owe you one.","rbye"],nodes.ruby[2],end]
+  if(id==='ruby'&&memory.has('offer'))options=[["Show me.","rdog"],["What was Len like?","rlen"],end]
+  if(id==='ruby'&&memory.has('done')&&!memory.has('offer'))options=[["Tell him he owes you an apology.","buzz"],nodes.ruby[2],end]
+  if(id==='ruby'&&memory.has('blame')&&!memory.has('done')&&!memory.has('offer'))options=[["He said you liked to watch the ferry.","ferry"],nodes.ruby[2],end]
+ }
+ $('list').replaceChildren()
+ options.forEach(([text,to],i)=>{
+  const btn=document.createElement('button');btn.textContent=text
+  if(seen.has(text))btn.className='used'
+  btn.onmouseenter=()=>focusLine(i)
+  btn.onfocus=()=>{selected=i;for(const el of $("list").children)el.classList.toggle("active",el===btn)}
+  btn.onclick=()=>{
+   if(id!=='out'){log('You',text);seen.add(text)}
+   if(to==='ruby')$('time').selectedIndex=0
+   memory.add(to);show(to)
+  }
+  $('list').append(btn)
+ })
+ focusLine(0);$("list").children[0].onfocus()
+}
+function restart(){memory.clear();seen.clear();$('history').replaceChildren();show($('time').selectedIndex?'night':'day')}
+$('restart').onclick=restart
+$('time').onchange=restart
+for(const skill of ['guns','repair'])$(skill).onchange=()=>{ if(current!=='out')$('history').lastChild?.remove();show(current) }
+document.addEventListener('keydown',e=>{
+ if(e.target.tagName==='SELECT'||e.altKey||e.ctrlKey||e.metaKey)return
+ if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();focusLine(selected+(e.key==='ArrowDown'?1:-1))}
+ if(!e.repeat&&/^[1-5]$/.test(e.key))$('list').children[+e.key-1]?.click()
+})
+restart()
+</script>
+</html>

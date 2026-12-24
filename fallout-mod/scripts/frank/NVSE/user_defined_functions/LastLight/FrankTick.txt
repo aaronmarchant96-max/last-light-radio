@@ -30,4 +30,11 @@ begin function {}
         WriteStringToFile "LastLightFrank.txt" 0 "%.0f %g %g %.6f" iToken iDead iHeard GameDaysPassed
     endif
     CallAfterSeconds 1.0 (CompileScript "LastLight/FrankTick.txt") 1
+    ; Use the same load token and heartbeat for both quest reports.
+    if iToken > 0
+        call (CompileScript "LastLight/BruceTick.txt")
+        if IsModLoaded "BrokenSteel.esm"
+            call (CompileScript "LastLight/PurityTick.txt")
+        endif
+    endif
 end

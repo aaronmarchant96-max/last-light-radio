@@ -6,6 +6,10 @@ Frank is the only one in the conversation who knows these records. Each call sho
 
 ### A forecast
 
+KIT: Frank's calling in with the weather.
+
+[Carrier opens.]
+
 RUBY: How sure are you about that rain, Frank?
 
 FRANK: More than a feeling.
@@ -14,7 +18,13 @@ RUBY: Well, is that enough for me to bring the washing in?
 
 FRANK: I'd go get it, Ruby.
 
+[Carrier closes.]
+
 ### Directions
+
+RUBY: Kit, I've got Frank on the line for you.
+
+[Carrier opens.]
 
 KIT: What'd Reilly say when you told her you knew a shortcut?
 
@@ -24,7 +34,13 @@ KIT: Reckon she meant for you to take the radio with you?
 
 FRANK: Judging by the way she's hollering, no.
 
+[Carrier closes.]
+
 ### A postcard
+
+KIT: Got a transmission coming in from Frank Doyle.
+
+[Carrier opens.]
 
 FRANK: Wish you were here.
 
@@ -33,6 +49,8 @@ RUBY: That's sweet. Where are you?
 FRANK: Waist-deep in a flooded basement.
 
 RUBY: Well, I wish you were here, too.
+
+[Carrier closes.]
 
 ## Performance
 

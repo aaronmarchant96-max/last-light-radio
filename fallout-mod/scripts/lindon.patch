@@ -1,0 +1,11 @@
+--- a/RadioDominion/LastLight/director.py
++++ b/RadioDominion/LastLight/director.py
+@@ -67,7 +67,7 @@
+     with wave.open(str(ferry)) as audio:
+         ferry_length=audio.getnframes()/audio.getframerate()
+         for key in EDITION:
+-            clips[key+'-ferry'] = dict(key=key,kind='music',title='Blackwater Ferry',
++            clips[key+'-ferry'] = dict(key=key,kind='music',title='Blackwater Ferry',performer='Lindon Kelly',
+                 start=0.0,length=ferry_length,days=0,lo=0,hi=24,needs={},source=str(ferry))
+     glasses = ROOT / 'Glasses/soft.wav'
+     if glasses.is_file():

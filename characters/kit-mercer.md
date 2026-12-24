@@ -54,6 +54,8 @@ After two days of silence, Ruby spoke her first words to Kit.
 
 It took years for her to share even part of what happened. He lets her decide how much to tell him. They ran caravan routes through Point Lookout.
 
+Kit played guitar and harmonica and sang low harmony with Ruby in [the Rubicon Ramblers](../fallout-mod/mercers.md#the-rubicon-ramblers). They learned their timing as hosts between songs on the caravan circuit.
+
 #### The lighthouse
 
 On one of those runs they passed a beautiful old lighthouse. It was run-down, and a few swamplurks had moved in, but they could live there with a little work. Kit couldn't stop talking about it. He'd spent years trading for radio parts and salvaging equipment along the road. Now he knew where he wanted to put it all. He'd fix up the lighthouse and broadcast from the tower.
@@ -68,12 +70,9 @@ Kit spent the fourth night of Len's absence getting the transmitter working. Rub
 
 - **Narrative Function (`AUTHOR-APPROVED DIRECTION`)**: Real, living wasteland broadcaster operating a functioning radio station alongside Ruby.
 - **Voice Implementation (`INSTALLED / PARTIALLY VERIFIED`)**: External `LastLight/station-guide.md` confirms ElevenLabs voice `Wyatt` (with `0.86` speed and calmer delivery settings on *After Midnight*); live natural midnight transition and long-session playtest remain `UNVERIFIED`.
-- **Quest Arc (`WORKING DRAFT` -- Preferred Darker Option)**:
+- **The search for Len**
   - Kit allowed Len to take the ferry to trade for supplies. He believed his son needed a chance to learn the road as he had. He set a two-day limit and told Len to avoid unfamiliar places. Ruby never agreed. When Len failed to return, Kit had to live with having said yes.
-  - Kit knows the ghoul is not Len. His son had a way to speak to him without a voice. The ghoul never makes a sound or uses the clicker. Kit keeps what he knows to himself because caring for the ghoul has made Ruby happy again.
-  - When confronted, Kit tells Ruby the truth and puts the ghoul down himself. Last Light Radio continues broadcasting. There is no farewell.
-  - Releasing the ghoul ends broadcasting permanently, regardless of who survives. Only on this branch, if Kit survives and chooses to say goodbye, he may deliver one final broadcast.
-  - If the player kills the ghoul without consent, Kit and Ruby turn hostile.
+  - Kit can tell the player which crossing Len took. He has no account of what happened after Len left the dock.
 
 ---
 

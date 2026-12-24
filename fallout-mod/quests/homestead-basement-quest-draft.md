@@ -1,4 +1,6 @@
-# Homestead Basement Quest Design and Dynamic Survival Matrix
+# Retired basement draft
+
+Historical only. [Len's last sighting](lens-last-sighting.md) replaces this entire draft under Ruling 047.
 
 Rulings 020 through 022 establish Len's fate and the radio outcomes for release and confrontation. Encounter mechanics remain in draft.
 
