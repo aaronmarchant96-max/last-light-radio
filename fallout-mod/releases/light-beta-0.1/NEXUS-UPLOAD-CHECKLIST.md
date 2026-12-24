@@ -28,8 +28,8 @@ All three pass `sha256sum -c SHA256SUMS` and `testzip()`. Zero dev logger script
 ## 3. Media to Upload
 
 - **Trailer v6 (upload to YouTube as Unlisted or Public, paste URL into Nexus Videos tab):**
-  - File: `/home/aaron/Videos/Last-Light-Radio-Mercer-Landing-Trailer-v6.mp4` (`55.79s`, `20.83 MB`, `1280x720 @ 30fps`)
-  - SHA-256: `fb03d6a7ea66f6a199abf1267515210e2793cdb8f8898316302a3897d729c6ed`
+  - File: `/home/aaron/Videos/Last-Light-Radio-Mercer-Landing-Trailer-v6.mp4` (`55.79s`, `24.02 MB`, `1280x720 @ 30fps`)
+  - SHA-256: `2a3454143385404972c3b1ae6377497e141a5eaaf4ca3dcadee5087bbef8eead`
   - **Suggested YouTube description:**
     ```
     101.7 FM out of Point Lookout: Ruby by day, Kit after midnight.

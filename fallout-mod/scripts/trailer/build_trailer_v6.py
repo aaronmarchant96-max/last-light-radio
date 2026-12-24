@@ -50,9 +50,10 @@ R5 = '/home/aaron/2026-12-23 18-17-56.mp4'   # Golden beam -> Pip-Boy raise
 R8 = '/home/aaron/2026-12-23 19-27-22.mp4'   # Kit walking down red spiral stairs
 R9 = '/home/aaron/2026-12-23 19-31-52.mp4'   # Hero dock lantern two-shot + stormy tower
 R10 = '/home/aaron/2026-12-23 19-34-41.mp4'  # Ruby & Kit walk-back
-W2 = '/home/aaron/2026-12-23 21-49-06.mp4'   # Point Lookout misty marsh
+W2 = '/home/aaron/2026-12-23 21-49-06.mp4'   # Point Lookout misty marsh (retired from Shot 3)
 W3 = '/home/aaron/2026-12-23 21-49-55.mp4'   # Point Lookout swamp combat
-W4 = '/home/aaron/2026-12-23 21-58-13.mp4'   # Capital Wasteland Pip-Boy radio + highway
+W4 = '/home/aaron/2026-12-23 21-58-13.mp4'   # Capital Wasteland Pip-Boy radio
+D24 = '/home/aaron/2026-12-24 09-42-46.mp4'  # DC Mall laser/blast combat + sunlit Capital Wasteland ridge
 
 MOD = Path('/media/aaron/FA601A4A601A0E4F/Games/TTW/mods/Last Light - Mercer Landing')
 SURF = str(MOD / 'sound/fx/llr/nightSurf.wav')
@@ -72,7 +73,7 @@ F_MONO = '/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf'
 W, H, FPS, SR = 1280, 720, 30, 48000
 
 for req in [
-    R1, R2, R3, R4, R5, R8, R9, R10, W2, W3, W4,
+    R1, R2, R3, R4, R5, R8, R9, R10, W3, W4, D24,
     SURF, LANTERN, STATIC_MP3, V_KIT_OPEN, V_RUBY_LET, THETA_R3,
     A_DUCK, A_BLAMCO, A_DEVIL, F_HEAD, F_MONO, MATCH / 'logo_pb.png',
     PB / 'ui_pipboy_access_up.wav', PB / 'ui_pipboy_access_down.wav',
@@ -401,9 +402,9 @@ run(['ffmpeg', '-y', '-v', 'error', '-framerate', str(FPS), '-i', str(CF / 'o_%0
 # (kind, src, ss, dur, src_dur_override, vf, tr_in, ov_png, ov_mode)
 SHOTS = [
     ('vid', W4,  18.8, 3.0, None, make_vf(1.06, 1.08, 0.01, 1.12), 'fade', OV_HOOK,    'both'),  # 0: Capital Wasteland Pip-Boy Radio (Last Light!)
-    ('vid', W4,  22.2, 3.9, None, make_vf(1.05, 1.06, 0.01, 1.14), 'fade', BUG_DUCK,   'both'),  # 1: DC highway overpass + Duck, Cover & Fight!
+    ('vid', D24, 23.3, 3.9, None, make_vf(1.06, 1.08, 0.02, 1.16), 'fade', BUG_DUCK,   'both'),  # 1: DC Mall laser/orange-blast firefight + Duck, Cover & Fight!
     ('vid', W3,  48.2, 3.6, None, make_vf(1.06, 1.08, 0.02, 1.24), 'fade', BUG_BLAMCO, 'both'),  # 2: Point Lookout swamp firefight + BlamCo ad!
-    ('vid', W2,   9.0, 3.5, None, make_vf(1.06, 1.08, 0.02, 1.22), 'fade', BUG_DEVIL,  'both'),  # 3: Point Lookout marsh + Devil Won't Take Me Home!
+    ('vid', D24, 326.2, 3.5, None, make_vf(1.05, 1.07, 0.01, 1.08), 'fade', BUG_DEVIL, 'both'),  # 3: Sunlit Capital Wasteland ridge + Devil Won't Take Me Home!
     ('vid', R1,  16.4, 3.0, None, make_vf(1.06, 1.08, 0.02, 1.24), 'fadeblack', OV_PL, 'both'),  # 4: Stormy lighthouse + wide beam (Point Lookout!)
     ('vid', R4,  23.4, 3.0, None, make_vf(1.06, 1.08, 0.01, 1.14), 'fade', OV_PL,      'out'),   # 5: MERCER LANDING / 101.7 FM sign + skiff
     ('vid', R2,  58.2, 2.8, None, make_vf(1.07, 1.10, 0.03, 1.24), 'fade', OV_POST1,   'both'),  # 6: ON AIR sign (moved early!)
