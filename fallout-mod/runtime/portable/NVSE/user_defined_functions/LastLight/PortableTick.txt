@@ -1,0 +1,13 @@
+ref channel
+int night
+begin function {}
+    let channel := GetFormFromMod "CustomPipboyRadio.esm" "000010A1"
+    let night := GameHour < 6
+    WriteStringToFile "LastLightYear.txt" 0 "%g %.6f" GameYear GameDaysPassed
+    if eval channel && (GetPipboyRadio) == channel
+        WriteStringToFile "LastLightPortableState.txt" 0 "%g %.6f %.6f %.3f" night GameHour GameDaysPassed TimeScale
+    else
+        WriteStringToFile "LastLightPortableState.txt" 0 "off %.6f %.6f %.3f" GameHour GameDaysPassed TimeScale
+    endif
+    CallAfterSeconds 1.0 (CompileScript "LastLight/PortableTick.txt") 1
+end

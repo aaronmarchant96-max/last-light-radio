@@ -1,0 +1,31 @@
+ref channel
+ref pierCell
+ref tunedStation
+ref currentCell
+float px
+float py
+float pz
+int night
+begin function {}
+    let channel := GetFormFromMod "CustomPipboyRadio.esm" "000010A1"
+    let night := GameHour < 6
+    WriteStringToFile "LastLightYear.txt" 0 "%g %.6f" GameYear GameDaysPassed
+    let tunedStation := GetPipboyRadio
+    if IsModLoaded "LastLightIsland.esp"
+        let currentCell := Player.GetParentCell
+        let pierCell := GetFormFromMod "LastLightIsland.esp" "000008D9"
+    endif
+    if eval channel && tunedStation == channel
+        WriteStringToFile "LastLightPortableState.txt" 0 "%g %.6f %.6f %.3f" night GameHour GameDaysPassed TimeScale
+    elseif eval pierCell && (tunedStation == 0) && (currentCell == pierCell)
+        let px := Player.GetPos X
+        let py := Player.GetPos Y
+        let pz := Player.GetPos Z
+        WriteStringToFile "LastLightPortableState.txt" 0 "dock %.6f %.6f %.3f %.1f %.1f %.1f" GameHour GameDaysPassed TimeScale px py pz
+        CallAfterSeconds 0.25 (CompileScript "LastLight/PortableTick.txt") 1
+        return
+    else
+        WriteStringToFile "LastLightPortableState.txt" 0 "off %.6f %.6f %.3f" GameHour GameDaysPassed TimeScale
+    endif
+    CallAfterSeconds 1.0 (CompileScript "LastLight/PortableTick.txt") 1
+end

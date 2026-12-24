@@ -1,0 +1,15 @@
+; Two-way skiff travel polish for LLRIslandFerry.esp (fade-to-black + 60-minute lapse).
+; Leaves the underlying DOOR/XTEL links intact so travel still works without this script.
+ref rToIsland
+ref rToPL
+if IsModLoaded "LLRIslandFerry.esp"
+    let rToIsland := GetFormFromMod "LLRIslandFerry.esp" "00000803"
+    let rToPL := GetFormFromMod "LLRIslandFerry.esp" "00000802"
+    if eval rToIsland && rToPL
+        SetEventHandler "OnActivate" (CompileScript "LastLight/FerryCross.txt") "first"::rToIsland "second"::Player
+        SetEventHandler "OnActivate" (CompileScript "LastLight/FerryCross.txt") "first"::rToPL "second"::Player
+    endif
+endif
+if IsModLoaded "LastLightIsland.esp"
+    CallAfterSeconds 0.5 (CompileScript "LastLight/InteriorFix.txt") 0
+endif

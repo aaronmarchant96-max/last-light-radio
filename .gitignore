@@ -85,5 +85,9 @@ unapproved/
 *.jpeg
 *.webp
 
+!/fallout-mod/art/after-midnight-coffee.png
+!/fallout-mod/art/after-midnight-ufo.png
+!/fallout-mod/art/hazel-nightbird.png
 !/fallout-mod/art/listener-wall.png
 !/fallout-mod/art/night-sheet.png
+!/fallout-mod/art/wasteland-curiosities-cow.png

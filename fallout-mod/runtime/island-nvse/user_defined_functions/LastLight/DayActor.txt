@@ -1,0 +1,23 @@
+ref who
+int person
+ref room
+ref task
+ref seat
+int action
+float px
+float py
+float pz
+int sitting
+int sleeping
+begin function {who, person}
+    let room := who.GetParentCell
+    let task := who.GetCurrentPackage
+    let action := who.GetCurrentAIProcedure
+    let seat := who.GetCurrentFurnitureRef
+    let px := who.GetPos X
+    let py := who.GetPos Y
+    let pz := who.GetPos Z
+    let sitting := who.GetSitting
+    let sleeping := who.GetSleeping
+    WriteStringToFile "LLRDayTest.log" 1 "ACT %.6f %.4f %g %i %i %g %i %.1f %.1f %.1f %g %g%r" GameDaysPassed GameHour person room task action seat px py pz sitting sleeping
+end
