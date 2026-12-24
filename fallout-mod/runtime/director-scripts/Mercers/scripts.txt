@@ -1,0 +1,100 @@
+Glasses|K|Ruby, have you seen my glasses?|They're on your head, sweetheart.|Ah. So they are.|And this is the man bringing you accurate news from across the Capital Wasteland.|Moving swiftly along...|Oh, I love you, dear.
+Coffee|R|Kit, how long has that coffee been sitting there?|Since Tuesday.|It's Friday.|Well, that explains the spoon.
+The microphone|R|Honey, did you fix that microphone?|I certainly did.|Then why can I still hear you complaining about my cooking?|We're back, folks.
+The weather desk|K|Ruby, what's the reading on that new rain gauge?|Two inches and a beetle.|Is that with the beetle in or out?|You want a more accurate forecast, you come get him out.
+The chair|R|Would you quit squeaking that chair? Sounds like a mouse in here.|I haven't moved in ten minutes.|Kit, put your feet up.
+The beard|K|I was thinking of growing my beard out again.|I remember that beard. You kept half a biscuit in it.|That was one time, Ruby.|It was a very good biscuit.
+Public service|R|A message for the gentleman who left his wet boots on my clean floor.|Do we really need to involve two wastelands in this?|Apparently a note didn't do it.
+Good side|K|How do I look, sweetheart?|Handsome. Turn a little to your left.|Better?|Perfect. Now I can see the clock.
+The password|R|Somebody's changed the password on the terminal.|I wrote it on the bottom of the keyboard.|Honey, you wrote, remember the password.
+Second opinion|K|A man in Megaton writes that I talk too much between records.|Well, what did you tell him?|I'm on the third page of my reply.
+Loose change|R|I found twelve caps in your trousers.|That's my retirement fund.|Well, congratulations. You just bought yourself a cabbage.
+Fine print|K|I do believe this tin says best before October, twenty seventy-seven.|Well, go ahead and open it.|You sure?|I'd like to see what its worst looks like.
+The high note|R|Somebody asked if you'd sing on the air.|Well, I used to be quite the tenor.|I remember. The dog next door learned to do it too.
+House rules|K|For the record, I have never lost a hand of cards to my wife.|That's true. He folds when I put my glasses on.
+The leak|R|Kit, the roof's leaking again. Right over the bed.|I put a bucket there.|I know. You tucked it in.
+Expenses|K|How shall I put this in the station accounts? One new frying pan.|Percussion.|Percussion?|You heard me get your attention with it yesterday.
+The interview|R|You've got a little mustard on your shirt, honey.|Ruby, I'm about to interview a man who's been living in a culvert.|Then show him some respect. Get a clean shirt.
+Lost and found|K|If anybody's missing a brown hat with a little feather stuck in the band, we've got it here.|That's yours, Kit.|Well, there's a happy ending.
+Emergency supply|R|Who opened the emergency peaches?|I did. We were out of pie.|And how long did you sit there deciding that qualified?
+The repair bill|K|That'll be five caps for fixing your radio, ma'am.|Take it out of what you owe me for rent.|It's been a pleasure doing business with you.
+A short break|R|Kit says he's stepping out for a little fresh air.|I can hear you, Ruby.|Well then, keep walking. You're still in the kitchen.
+The new sign|K|I painted a nice big sign out front. Quiet please. Broadcasting.|He hammered it up in the middle of my interview.|You could've held the nails.|I did. Between questions.
+Your biggest fan|R|You've got yourself a devoted listener down the road.|Is that right?|Every time you start talking, his brahmin comes right up to the fence.
+The good towel|K|Ruby, are we expecting company?|Why do you ask?|There's a towel in the washroom I'm allowed to use.|Well, we are now. Go get the other towel.
+The dictionary|R|You're awful quiet. Looking up something in that dictionary?|Trying to find a word for when a person interrupts you before you've finished a...|Marriage.
+Clock repair|K|Good news. I got the clock running again.|How long have we got till the next record?|Somewhere between ten seconds and a quarter past April.
+Rough draft|R|You spelled my name wrong in the station log.|That's a B. My pen slipped.|Well, Rudy Mercer is taking the rest of the day off.|Tell Roxy I miss her already.
+The stool|K|Careful with that little stool, Ruby. One leg's shorter than the others.|I know. That's why I put it on the crooked part of the floor.
+Mail order|R|Listen to this. For ten caps a man will tell you how to double your money.|Send him five.|Why five?|Let's see how good he is.
+The bell|K|I thought we agreed you'd ring that bell only in an emergency.|I did. You were about to tell the fishing story again.
+Wash day|R|Can you hand me those clothespins, sweetheart? The sheets are about to get away from me.|Here. I'll take this end. On three, mind the wind.|One, two... oh, there goes a pillowcase.|Let it go. We'll get it on the way into town.
+The beans|K|Do these beans need anything else?|A little salt. Let me have a taste.|Here you go.|A very little salt, Kit.
+Garden stakes|R|Don't throw out those broken drumsticks. They're just the right size to prop up my tomato plants.|Well, that explains the little rows of pencils out there.
+The hinge|K|Hold the door steady for me, honey. Just there.|You finally found a hinge that fits?|Found two. We'll be able to close it with one hand.|Let's try it.|Would you listen to that? For once I'm going to miss the squeak.
+The bread|R|Give that loaf a good tap on the bottom. Does it sound hollow?|Sounds perfect.|Good. Now let it cool before you go cutting into it.
+Taking turns|K|You go sit down, Ruby. I'll do the dishes.|Even the pan?|Even the pan. I reckon it's had long enough to soak.
+The shopping list|R|Lamp oil, sewing thread, and a packet of those little blue seeds.|What do they grow into?|I don't know yet. That's half the fun.|What if they're weeds?|Then for once I'll have a whole row of them right where I want them.
+Rain barrel|K|Hear that little ticking sound? First drops hitting the rain barrel.|Good. I can give my shoulders a rest from hauling water.
+The sweater|R|Hold your arm out straight. I'm trying to measure your sleeve.|You knitting me another sweater?|I'm knitting you the rest of this one.
+Cupboard door|K|Where'd you put the little brass key?|Blue saucer by the stove. Under the matchbox.|Right where you said. Thank you, darling.
+Biscuits|R|Break one open for me. I want to see if they're done in the middle.|Steam's coming off it in great big clouds.|Here, have a little butter.
+Borrowed tools|K|I found that wrench we borrowed from the neighbors.|Good. Take it back while there's still a little daylight. And take them some squash.
+The quilt|R|See that little green square in the corner of the quilt?|That's my old Sunday shirt.|I saved the pocket. You can keep your book in there.
+Pump handle|K|There we go. Give the handle a pull now.|Oh, look at that. A whole bucket and I didn't get my shoes wet.
+Supper for three|R|Could you set one more place at the table? That trader's still waiting on a wheel.|I'll get the good plate. He looks like he's had a long walk.|He fixed a wheel for us once, remember?|I do. Didn't charge us a cap.
+Window glass|K|Found a pane without a crack in it. Almost forgot what the hills looked like through that window.|Wait till I get the dust off the other side.
+A quiet minute|R|You got time for half a cup of tea before the next bulletin?|I've got time for a whole one if you're sitting down with me.
+The stool by the fire|K|Your boots are by the stove, honey. I stuffed them with yesterday's paper.|Thank you. Save me the funny pages next time.
+The blue cup|R|I glued the handle back on your favorite cup.|Will it hold?|I'd keep a hand under it till we find out.
+Onion skins|K|What are you saving all those onion skins for?|They make a lovely yellow dye. Wait till you see those curtains in the sunshine.|All that from an onion?|Well, you did get soup out of it too.
+Dancing|R|Remember when we used to dance right here in the kitchen?|Used to? Give me your hand.|Oh, you ridiculous man.
+The anniversary|K|Thirty years ago I met the prettiest girl in Virginia.|Twenty-nine, sweetheart.|I'm counting the year I spent working up the nerve to introduce myself.
+Warm hands|R|Here, put your hands around this cup.|Is that your last bit of coffee?|Well, your hands are cold. Mine aren't.
+The laugh|K|Somebody wrote in asking what my favorite sound is.|I bet you told them that old steel guitar.|I was hoping you'd laugh so I could play it for them.|Oh, Kit. You're going to have to catch me off guard.
+Save me a seat|R|If you're going out on the porch, scoot that bench over into the sun.|Which end do you want?|Whichever one's next to you.
+The ribbon|K|You still wear that little red ribbon I bought you?|Only on special occasions.|What's the occasion?|I felt pretty.
+Two sugars|R|You remembered. Two sugars and a splash of milk.|I can forget a great many things, darling. I'd hate to forget that.
+A bad dream|K|You all right, honey? You went awful quiet there.|I am now. Just keep talking for a little while, will you?|Of course I will.
+The good ear|R|Why do you always walk on my right side?|That's my good ear facing you.|All these years I thought you liked the view.
+The photograph|K|I like this picture of you. What were you smiling at?|You. You were trying to hold that camera steady with a chicken under one arm.
+A little longer|R|We ought to get back to work.|In a minute. The sun's just reaching the tops of those trees.|All right. One more minute.
+Your voice|K|Know how I can tell when you're smiling on the radio?|How?|You start stretching out the ends of your words.|Do I really?
+The wildflowers|R|I found the flowers on my pillow, Kit.|I thought you might like a little spring indoors.|I do. Even the little bug that came with them.
+The last peach|K|There's one peach left, sweetheart. It's yours.|Get a knife.|I said you could have it.|I heard you. Get a knife.|You take the big half.|You know I was going to say the same thing.
+The long way|R|Remember that long walk home from our first dance?|I took us down the wrong road on purpose.|I know. I lived there.
+Directions|K|A listener wants directions to Rivet City from the river.|Follow the bank till you see an aircraft carrier. If you pass another one, write us immediately.
+The price of silence|R|You ever wonder what those old parking meters are still doing out there?|I put a cap in one once.|What happened?|Bought myself an hour of standing there wondering why I did that.
+The stars|K|Think they could see this many stars over Washington before the war?|With all those lights? I doubt it.|Well, there's one thing we've got.
+The sign at Novac|R|I got a postcard with a great big dinosaur on it. You think it's really that green?|I think whoever printed those cards had a whole lot of green ink.|Says here you can go inside.|The postcard or the dinosaur, honey?
+The odd couple|K|Saw a crow riding on the back of a pack brahmin.|Which way were they headed?|West.|Smart bird. That's a long flight.
+Bottle caps|R|Imagine explaining to somebody before the war what we pay for groceries with.|Imagine explaining what we pay for a bottle opener.
+The little library|K|There's a bookcase in an old bus shelter. Somebody's keeping the books dry under a tarp.|I like that. Take a book, leave a book, wait for a bus.
+The river|R|You can tell which way the wind's blowing without looking out the window.|How's that?|Some days you smell the river. Some days you smell the other side of the river.
+A recipe from the west|K|Somebody sent us a recipe for prickly pear jelly.|Does it say how to get the prickles out?|There's a whole separate page for that.
+Ghouls and birthdays|R|What do you get a man for his two hundredth birthday?|Something he can use.|I was thinking a cake.|Better make it a sheet cake.
+The escalator|K|I saw a sign in an old department store. Escalator temporarily out of service.|That's a mighty patient definition of temporary.|I think he just wants a quiet evening.|Well, in that case, let's send him the cake and stay home.
+Nuka Cola|R|Do you think anybody ever won one of those vacations under a bottle cap?|I hope so. I've been looking under mine for years.
+The moon|K|You suppose the moon looks any different from the Mojave?|I'd like somebody out there to take a good look and tell us. We'll compare notes.
+The robot|R|That old robot down the road still calls me Miss.|Well, he's a gentleman.|He calls the mailbox Miss, too.|Well, he hasn't met many ladies.
+The violin|K|I wonder how far a violin carries on a still day.|Depends who's playing it. I used to carry mine three miles to practice.
+Side B|R|Turn it over, Kit. The good song's on the other side.|That's what you said the last time I turned it over.|It's a very good record.
+Tempo|K|How about a little something slow?|How about something I can dance to?|Ruby, I've seen you dance to a dripping faucet.
+The skip|R|That record skips in the same place every time.|I know. I sing the missing word for it.|That's the part I'm complaining about.
+Steel guitar|K|I could listen to a steel guitar all day.|I know. I was here yesterday.|You want a turn picking the music?|I took my turn. You played the other side.
+The pile|R|I put the records I want on the left.|Your left or my left?|The pile with my hand on it, sweetheart.
+By request|K|We've had three requests for a little more swing.|Four.|Ruby, I recognize your handwriting on the other three.
+The sleeve|R|This sleeve says romantic ballads. What's a marching band doing in here?|I was wondering where I put those boys.
+The needle|K|I've got one good needle left and a whole shelf of records.|Then quit using it to point at things.|I'm pointing at the turntable.|And I'm pointing at the little velvet box it belongs in.
+Alphabetical order|R|Why is every record we own filed under T?|The Ink Spots. The Andrews Sisters.|Oh, honey. We're gonna be here awhile.
+One more|K|You said one more record half an hour ago.|And I meant it every time.|All right. I'll go put some more water on for coffee.
+First date|R|You wore a tie to our first picnic.|It was the only decent thing I owned.|You used it to tie the basket shut on the way home.
+The dance hall|K|Remember that dance hall with the hole in the roof?|When it rained, everybody danced in one corner.|Best band I ever heard.
+First winter|R|Our first winter together, we had one blanket and three coats.|And a little stove that smoked like a chimney.|I loved that little place.
+The audition|K|First time I spoke into a microphone, I forgot my own name.|You looked straight at me and I mouthed it to you.|You mouthed your name, Ruby.
+The honeymoon|R|We spent our honeymoon fixing a water pump.|We did get that whole afternoon by the lake.|We were washing the mud off. It was a lovely afternoon.
+Porch light|K|You leave the light on, honey?|Always do.|I know.
+The workbench|R|I put Len's little screwdriver back in the coffee tin.|The one with the yellow handle?|That's the one. He'll know where to look.
+Peach pie|K|You still cut that little star in the crust.|Len always liked to see the peaches bubbling through.|I remember. He'd stand there and watch the whole time.
+The spare key|R|You moved the stone by the steps. Did you put the key back underneath?|I did. Same place it's always been, Ruby.
+The signal|K|How far do you reckon we got last night?|Far enough for somebody to hear us, I hope.|Me too, honey. Me too.

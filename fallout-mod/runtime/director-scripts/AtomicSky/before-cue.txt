@@ -1,0 +1,35 @@
+ID 0.45 1.68
+Official introduction 2.49 39.76
+The Wasteland Wire 42.61 24.51
+Anything Goes 67.48 187.57
+Three Caps Short 255.41 59.44
+Footprints in the Dust 315.21 24.46
+Records from the Ruins 340.03 23.2
+My Atomic Sweetheart intro 363.59 11.08
+My Atomic Sweetheart 375.03 161.7
+Kiss Me Before the Bomb Drops 537.09 160.82
+Duck, Cover & Fight! 698.27 211.41
+Happy Jack's Atomic Diner 910.04 94.44
+Capital features and commercials 1004.84 80.14
+This Day Before the War 1085.34 24.84
+Happy Times 1110.54 161.56
+Last Light ident 1272.46 7.89
+Letters from the Wasteland 1280.71 23.56
+Leave a Candle in the Window intro 1304.63 29.95
+Leave a Candle in the Window 1334.94 279.26
+Leave a Candle in the Window outro 1614.55 19.36
+Christmas in the World We Knew 1634.27 196.2
+Kit 1830.83 179.07
+Big Iron 2010.27 234.89
+Mile Marker Zero 2245.52 62.6
+The Midnight Hour 2308.47 19.44
+Under Forgiving Skies intro 2328.27 10.94
+Under Forgiving Skies 2339.58 153.13
+Snow on the Wasteland 2493.07 198.4
+The Devil Won't Take Me Home intro 2691.83 24.22
+The Devil Won't Take Me Home 2716.41 273.98
+Jingle Jangle Jingle 2990.75 199.45
+The Lantern in the Valley intro 3190.57 23.85
+The Lantern in the Valley 3214.78 302.22
+Close 3517.35 148.66
+ID 3666.38 1.68

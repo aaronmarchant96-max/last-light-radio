@@ -1,0 +1,497 @@
+[
+ [
+  2,
+  "Coffee",
+  7.22
+ ],
+ [
+  3,
+  "The microphone",
+  8.04
+ ],
+ [
+  4,
+  "The weather desk",
+  9.76
+ ],
+ [
+  5,
+  "The chair",
+  7.75
+ ],
+ [
+  6,
+  "The beard",
+  9.82
+ ],
+ [
+  7,
+  "Public service",
+  9.4
+ ],
+ [
+  8,
+  "Good side",
+  7.79
+ ],
+ [
+  9,
+  "The password",
+  7.52
+ ],
+ [
+  10,
+  "Second opinion",
+  8.2
+ ],
+ [
+  11,
+  "Loose change",
+  7.76
+ ],
+ [
+  12,
+  "Fine print",
+  9.72
+ ],
+ [
+  13,
+  "The high note",
+  9.28
+ ],
+ [
+  14,
+  "House rules",
+  7.07
+ ],
+ [
+  15,
+  "The leak",
+  6.99
+ ],
+ [
+  16,
+  "Expenses",
+  9.02
+ ],
+ [
+  17,
+  "The interview",
+  10.12
+ ],
+ [
+  18,
+  "Lost and found",
+  8.57
+ ],
+ [
+  19,
+  "Emergency supply",
+  8.47
+ ],
+ [
+  20,
+  "The repair bill",
+  7.99
+ ],
+ [
+  21,
+  "A short break",
+  7.75
+ ],
+ [
+  22,
+  "The new sign",
+  14.53
+ ],
+ [
+  23,
+  "Your biggest fan",
+  8.22
+ ],
+ [
+  24,
+  "The good towel",
+  9.71
+ ],
+ [
+  25,
+  "The dictionary",
+  8.67
+ ],
+ [
+  26,
+  "Clock repair",
+  9.4
+ ],
+ [
+  27,
+  "Rough draft",
+  10.77
+ ],
+ [
+  28,
+  "The stool",
+  7.93
+ ],
+ [
+  29,
+  "Mail order",
+  9.11
+ ],
+ [
+  30,
+  "The bell",
+  7.62
+ ],
+ [
+  31,
+  "Wash day",
+  16.34
+ ],
+ [
+  32,
+  "The beans",
+  8.55
+ ],
+ [
+  33,
+  "Garden stakes",
+  9.04
+ ],
+ [
+  34,
+  "The hinge",
+  14.37
+ ],
+ [
+  35,
+  "The bread",
+  8.5
+ ],
+ [
+  36,
+  "Taking turns",
+  7.84
+ ],
+ [
+  37,
+  "The shopping list",
+  12.85
+ ],
+ [
+  38,
+  "Rain barrel",
+  8.98
+ ],
+ [
+  39,
+  "The sweater",
+  7.61
+ ],
+ [
+  40,
+  "Cupboard door",
+  8.16
+ ],
+ [
+  41,
+  "Biscuits",
+  8.3
+ ],
+ [
+  42,
+  "Borrowed tools",
+  7.72
+ ],
+ [
+  43,
+  "The quilt",
+  7.89
+ ],
+ [
+  44,
+  "Pump handle",
+  6.88
+ ],
+ [
+  45,
+  "Supper for three",
+  14.1
+ ],
+ [
+  46,
+  "Window glass",
+  9.47
+ ],
+ [
+  47,
+  "A quiet minute",
+  6.22
+ ],
+ [
+  48,
+  "The stool by the fire",
+  7.36
+ ],
+ [
+  49,
+  "The blue cup",
+  6.58
+ ],
+ [
+  50,
+  "Onion skins",
+  11.37
+ ],
+ [
+  51,
+  "Dancing",
+  7.22
+ ],
+ [
+  52,
+  "The anniversary",
+  9.46
+ ],
+ [
+  53,
+  "Warm hands",
+  7.53
+ ],
+ [
+  54,
+  "The laugh",
+  12.58
+ ],
+ [
+  55,
+  "Save me a seat",
+  7.28
+ ],
+ [
+  56,
+  "The ribbon",
+  8.02
+ ],
+ [
+  57,
+  "Two sugars",
+  7.78
+ ],
+ [
+  58,
+  "A bad dream",
+  8.95
+ ],
+ [
+  59,
+  "The good ear",
+  6.87
+ ],
+ [
+  60,
+  "The photograph",
+  8.25
+ ],
+ [
+  61,
+  "A little longer",
+  7.41
+ ],
+ [
+  62,
+  "Your voice",
+  8.06
+ ],
+ [
+  63,
+  "The wildflowers",
+  8.52
+ ],
+ [
+  64,
+  "The last peach",
+  12.69
+ ],
+ [
+  65,
+  "The long way",
+  8.25
+ ],
+ [
+  66,
+  "Directions",
+  9.36
+ ],
+ [
+  67,
+  "The price of silence",
+  10.01
+ ],
+ [
+  68,
+  "The stars",
+  8.69
+ ],
+ [
+  69,
+  "The sign at Novac",
+  13.01
+ ],
+ [
+  70,
+  "The odd couple",
+  8.23
+ ],
+ [
+  71,
+  "Bottle caps",
+  7.44
+ ],
+ [
+  72,
+  "The little library",
+  11.22
+ ],
+ [
+  73,
+  "The river",
+  9.29
+ ],
+ [
+  74,
+  "A recipe from the west",
+  8.05
+ ],
+ [
+  75,
+  "Ghouls and birthdays",
+  7.89
+ ],
+ [
+  76,
+  "The escalator",
+  15.52
+ ],
+ [
+  77,
+  "Nuka Cola",
+  8.08
+ ],
+ [
+  78,
+  "The moon",
+  7.67
+ ],
+ [
+  79,
+  "The robot",
+  9.9
+ ],
+ [
+  80,
+  "The violin",
+  8.17
+ ],
+ [
+  81,
+  "Side B",
+  7.93
+ ],
+ [
+  82,
+  "Tempo",
+  7.04
+ ],
+ [
+  83,
+  "The skip",
+  8.19
+ ],
+ [
+  84,
+  "Steel guitar",
+  10.16
+ ],
+ [
+  85,
+  "The pile",
+  6.41
+ ],
+ [
+  86,
+  "By request",
+  7.41
+ ],
+ [
+  87,
+  "The sleeve",
+  7.28
+ ],
+ [
+  88,
+  "The needle",
+  11.61
+ ],
+ [
+  89,
+  "Alphabetical order",
+  10.09
+ ],
+ [
+  90,
+  "One more",
+  7.83
+ ],
+ [
+  91,
+  "First date",
+  8.3
+ ],
+ [
+  92,
+  "The dance hall",
+  8.41
+ ],
+ [
+  93,
+  "First winter",
+  8.47
+ ],
+ [
+  94,
+  "The audition",
+  8.45
+ ],
+ [
+  95,
+  "The honeymoon",
+  9.36
+ ],
+ [
+  96,
+  "Porch light",
+  4.63
+ ],
+ [
+  97,
+  "The workbench",
+  7.64
+ ],
+ [
+  98,
+  "Peach pie",
+  10.16
+ ],
+ [
+  99,
+  "The spare key",
+  8.04
+ ],
+ [
+  100,
+  "The signal",
+  7.59
+ ]
+]

@@ -1,0 +1,71 @@
+{
+  "assembled_at": 1797344135,
+  "game_time": 297231941,
+  "minimum_delay_game_hours": 6,
+  "player_reputation": null,
+  "recognition": "unfamiliar_traveler",
+  "confirmed_events": [],
+  "rumours": [
+    {
+      "classification": "rumour",
+      "event": "public_arrival",
+      "person": "Aaron Marchant",
+      "place": "Megaton",
+      "gamets": 279749107,
+      "source_rowids": [
+        35330,
+        35356,
+        35354,
+        35351,
+        35344,
+        35340,
+        35338,
+        35335,
+        35333
+      ],
+      "possible_witnesses": [
+        "Confessor Cromwell",
+        "Jericho",
+        "Lucas Simms",
+        "Megaton Settler",
+        "Mother Maya",
+        "Slave"
+      ],
+      "reporter_confirmed": false
+    }
+  ],
+  "excluded_sources": [
+    "private quest objectives",
+    "party dialogue",
+    "unwitnessed acts",
+    "nearby hostile or dead actors",
+    "private diary and memories"
+  ],
+  "history": [
+    {
+      "topic": "Museum of Technology exhibits",
+      "source": "https://fallout.fandom.com/wiki/Museum_of_Technology_terminal_entries",
+      "fact": "The pre-war museum displayed a Virgo II moon lander replica and a demonstration vault."
+    }
+  ],
+  "regional_background": [
+    {
+      "topic": "Capital caravan network",
+      "source": "https://fallout.fandom.com/wiki/Caravan_trade_route",
+      "fact": "Canterbury Commons anchors an established caravan circuit including Megaton and Rivet City."
+    },
+    {
+      "topic": "Mojave travel",
+      "source": "https://fallout.fandom.com/wiki/Novac",
+      "fact": "Novac takes its name from a broken motel sign. Its dinosaur began as a roadside attraction."
+    }
+  ],
+  "record_library": [
+    "My Atomic Sweetheart",
+    "Under Forgiving Skies",
+    "Snow on the Wasteland",
+    "Kiss Me Before the Bomb Drops",
+    "Christmas in the World We Knew"
+  ],
+  "original_song_status": "Newly supplied recordings. Do not claim these are authentic pre-war artifacts."
+}
