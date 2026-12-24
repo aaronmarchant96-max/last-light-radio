@@ -11,7 +11,6 @@ Read-only backup snapshots copied on 2026-12-24 from `/media/aaron/FA601A4A601A0
 - Packaged zips (`Last-Light-Portable-0.1-bank.zip`, `-runtime.zip`, `Last-Light-Mercer-0.1-island.zip`): `/media/aaron/FA601A4A601A0E4F/Games/TTW/releases/private/light-beta-0.1/`
 - Audio masters & `bank/`: `/media/aaron/FA601A4A601A0E4F/Games/TTW/RadioDominion/LastLight/` and `mods/Last Light - Portable Alpha/LastLight/bank/`
 - Frozen pre-NAVI plugin `LastLightIsland.esp` (`f5c8b76605e216987d7bf9b735f5d065a4ecd97854288c46e9bc843663fc393c`) & compiled NIF/DDS mods: `mods/Last Light - Mercer Landing/`
-- Rendered trailers: `/home/aaron/Videos/Last-Light-Radio-Mercer-Landing-Trailer-v6.mp4` (`v5` also preserved)
-- 22 Nexus screenshots: `/home/aaron/Pictures/Last-Light-Mercer-Nexus-Pack/`
+- Archived Trailer v5 & preview: `/home/aaron/Videos/Last-Light-Radio-Mercer-Landing-Trailer.mp4` (`Trailer v6` is tracked in `assets/media/`)
 - Raw OBS captures: `/home/aaron/2026-12-*.mp4`
 - BSA-extracted Pip-Boy SFX (trailer-only, never redistributed): conversation scratch `trailer/pb_sfx/`
