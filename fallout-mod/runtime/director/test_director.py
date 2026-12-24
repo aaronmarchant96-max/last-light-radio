@@ -7,7 +7,7 @@ from unittest.mock import Mock, patch
 import director as d
 
 clips=d.catalogue()
-assert len(clips)==195
+assert len(clips)==197
 ident=clips['id-keeping-track']
 assert ident['kind']=='ident' and ident['both_shifts'] and 10<ident['length']<35
 assert not d.eligible(ident,{},25,23) and d.eligible(ident,{},47,23)
@@ -212,9 +212,9 @@ for hour,key,window in ((12,'0',12),(2,'1',11)):
             ads.append((len(songs),c['title']))
         s['seconds']+=d.current(s,clips)['length']
         s['offset']=d.current(s,clips)['length']
-    assert 'Bring Stanley Home' in songs and 'Raise One High, Alberta' not in songs
+    assert 'Bring Stanley Home' in songs and 'Wind Coming Off the Ridge' in songs and 'Raise One High, Alberta' not in songs
     assert 'Blackwater Ferry' in songs and 'The Marsh Takes' not in songs
-    assert len(set(songs))==(25 if key=="0" else 17)
+    assert len(set(songs))==(26 if key=="0" else 18)
     assert ('Salisbury Steak' in {title for _,title in ads})==(key=='0')
     print('shift',key,len(songs),'music plays',len(ads),'commercials')
 ctx=dict(verified=True,from_hour=8,until_hour=20,ferry_report='current')

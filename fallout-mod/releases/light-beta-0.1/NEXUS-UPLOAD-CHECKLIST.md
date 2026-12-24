@@ -1,6 +1,6 @@
 # Nexus Beta 0.1 Upload Checklist
 
-Status: **Staged & checksum-verified. Upload only when you are ready to publish.**
+Status: **PUBLISHED LIVE on Dec 24, 2026** -- Nexus Mods: `https://www.nexusmods.com/newvegas/mods/101272` | YouTube Short v8: `https://youtube.com/shorts/m_qsB1OGArI` (`@Prompthound-labs`).
 
 ## 1. Main Files to Upload (in this folder)
 
@@ -8,9 +8,9 @@ All three pass `sha256sum -c SHA256SUMS` and `testzip()`. Zero dev logger script
 
 | Nexus File Name | Archive | Size | Files | SHA-256 |
 | --- | --- | --- | --- | --- |
-| 1. Last Light Portable Bank (Required) | `Last-Light-Portable-0.1-bank.zip` | `795 MB` (`833,417,157` B) | 190 entries | `827739f5fc467ab150a3d15a324d05053ea02513e5ba7f078dfec24376c82ced` |
+| 1. Last Light Portable Bank (Required) | `Last-Light-Portable-0.1-bank.zip` | `777 MB` (`814,341,804` B) | 190 entries | `c18c17a4e5842df8bb4256e4232032dd1c4ced33055dbb6df15be8925c37551d` |
 | 2. Last Light Portable Runtime (Required) | `Last-Light-Portable-0.1-runtime.zip` | `9.8 MB` (`10,237,242` B) | 47 files | `2e018f8267d010fc25e167796b4970f4e56dd1ab4b66722fecc066b01b7fbe4a` |
-| 3. Last Light Mercer Landing (Required) | `Last-Light-Mercer-0.1-island.zip` | `17.4 MB` (`17,368,517` B) | 195 files | `13481f90806ff6feb3747d8192e8497dc3dec323b68a0a0eef072eb2af7093b3` |
+| 3. Last Light Mercer Landing (Required) | `Last-Light-Mercer-0.1-island.zip` | `17.4 MB` (`17,368,608` B) | 195 files | `1319ef36a104e311acddfe2c96c9bc9e8b1deb08b23c20ec059b32091a6e5ced` |
 
 *(Verify anytime: `sha256sum -c SHA256SUMS`)*
 
@@ -23,13 +23,13 @@ All three pass `sha256sum -c SHA256SUMS` and `testzip()`. Zero dev logger script
 - **Description:** Copy-paste `/home/aaron/repos/last-light-radio/fallout-mod/nexus-beta.md`.
 - **Install Doc:** `INSTALL.md` in this folder.
 - **Required Mods on Nexus:** Tale of Two Wastelands, YUPTTW, xNVSE, JIP LN NVSE, JohnnyGuitar NVSE.
-- **AI Content Disclosure:** Check Nexus's AI-assisted disclosure box (matches the Credits & Disclosure section: Suno Pro original music owned by Aaron Marchant; synthesized voices; AI tools used for writing, voice production, and code).
+- **AI Content Disclosure:** Check Nexus's AI-assisted disclosure box (matches the Credits & Disclosure section: Suno Pro original music owned by Aaron Marchant, synthesized voices, and AI-assisted build/code tools).
 
 ## 3. Media to Upload
 
 - **Trailer v6 (upload to YouTube as Unlisted or Public, paste URL into Nexus Videos tab):**
-  - File: `/home/aaron/Videos/Last-Light-Radio-Mercer-Landing-Trailer-v6.mp4` (`55.79s`, `24.02 MB`, `1280x720 @ 30fps`)
-  - SHA-256: `2a3454143385404972c3b1ae6377497e141a5eaaf4ca3dcadee5087bbef8eead`
+  - File: `/home/aaron/Videos/Last-Light-Radio-Mercer-Landing-Trailer-v6.mp4` (`55.79s`, `24.12 MB`, `1280x720 @ 30fps`)
+  - SHA-256: `8b0068a0a79f573de781b5c126ff926eac8a2949dd8a1b9108ec6c3d167c56ef`
   - **Suggested YouTube description:**
     ```
     101.7 FM out of Point Lookout: Ruby by day, Kit after midnight.
@@ -46,7 +46,7 @@ All three pass `sha256sum -c SHA256SUMS` and `testzip()`. Zero dev logger script
     00:38 Wasteland Curiosities: The Theta Signal
     00:48 Tune In
     ```
-- **Screenshot Gallery (`22` clean `1280x720` JPGs, `2.2 MB`):**
+- **Screenshot Gallery (`23` clean `1280x720` JPGs, incl. `23_PipBoy_WorldMap.jpg`):**
   - Folder: `/home/aaron/Pictures/Last-Light-Mercer-Nexus-Pack/`
   - **Recommended Header / Cover image:** `18_Ruby_And_Kit_Pier_Lighthouse.jpg`
   - **Runner-up hero shots:** `20_Lighthouse_Storm_Beam.jpg`, `21_Kit_Mercer_EyeLevel.jpg`, `22_Ruby_Mercer_EyeLevel.jpg`, `19_Pier_Sea_Overlook.jpg`, `01_PointLookout_Berth_Sign.jpg`.

@@ -111,7 +111,7 @@ Permissions pass on the staged archives:
 - portable bank: 189 local audio files and `station.json`
 - ten station music clips still name optional game tracks that come from the installed game
 - the portable archives omit the base station plugin and four mixes containing commercial recordings
-- Nexus pages already disclose AI writing, code, music, and voices
+- Nexus pages already disclose AI-assisted build/code, Suno Pro music, and synthesized voices
 - `music/RIGHTS.md` still asks for a file-by-file clearance before public bundling
 
 No public upload was made.

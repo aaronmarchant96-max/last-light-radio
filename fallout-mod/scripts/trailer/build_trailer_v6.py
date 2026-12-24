@@ -10,9 +10,10 @@ Addresses every retention & messaging critique:
 2. Cuts Duchess Gambit, blank-stare green Ruby close-up, static standing Kit close-up,
    repetitive room tour, and extra lighthouse repeats.
 3. Moves ON AIR + Hazel "Nightbird" + Wasteland Curiosities cow poster early (~0:18-0:26).
-4. Plays Kit's KVHome_2 ("...there's room for a boy's bed.") over studio mics & descending stairs,
-   Ruby's RVHome_1 ("...I used to race Len down those stairs.") over the hero dock lantern two-shot
-   and walk-back, cutting to Len's growth chart on the beat.
+4. Uses 48 kHz / 24-bit broadcast voice masters (zero low-bitrate in-game OGGs):
+   - Kit's reel1.wav opening ("Good evening, friends...") over studio mics & descending stairs,
+   - Ruby's ruby.wav (ruby06, "If you've got word of Eddie...") over hero dock lantern two-shot
+     and walk-back, cutting to WHERE YOU HEAR US map & Len's growth chart.
 5. Delivers The Theta Signal (raw tape + Kit's haunting closer) over pure stormy tower beam.
 6. Burned-in captions (Option A typography) for EVERY spoken line, ad tag, NOW PLAYING bug,
    and mystery line so muted Nexus/Discord viewers get the complete story.
@@ -127,8 +128,8 @@ def make_title_ov(name, main_line, sub_line=None, y_pos=592):
     im.save(p)
     return p
 
-def make_corner_bug(name, tag, text):
-    """Crisp top-left/bottom-left radio bug readable even when muted on Discord/Nexus."""
+def make_corner_bug(name, tag, text, align='left'):
+    """Crisp corner radio bug readable even when muted on Discord/Nexus (align='right' clears top-left combat HUD!)."""
     p = OVD / f'{name}.png'
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     dr = ImageDraw.Draw(im)
@@ -137,11 +138,19 @@ def make_corner_bug(name, tag, text):
     tw = tracked_width(dr, tag, ft, tracking=2)
     xw = tracked_width(dr, text, fx, tracking=2)
     bw = max(tw, xw) + 34
-    x0, y0 = 38, 36
-    dr.rounded_rectangle((x0, y0, x0 + bw, y0 + 58), radius=4, fill=(8, 16, 14, 182))
-    dr.rectangle((x0, y0, x0 + 4, y0 + 58), fill=(168, 224, 164, 235))
-    draw_tracked(dr, (x0 + 16, y0 + 8), tag, ft, (168, 224, 164, 245), tracking=2)
-    draw_tracked(dr, (x0 + 16, y0 + 25), text, fx, (238, 245, 232, 252), tracking=2)
+    y0 = 36
+    if align == 'right':
+        x0 = W - bw - 38
+        dr.rounded_rectangle((x0, y0, x0 + bw, y0 + 58), radius=4, fill=(8, 16, 14, 190))
+        dr.rectangle((x0 + bw - 4, y0, x0 + bw, y0 + 58), fill=(168, 224, 164, 240))
+        draw_tracked(dr, (x0 + bw - 16 - tw, y0 + 8), tag, ft, (168, 224, 164, 245), tracking=2)
+        draw_tracked(dr, (x0 + bw - 16 - xw, y0 + 25), text, fx, (238, 245, 232, 252), tracking=2)
+    else:
+        x0 = 38
+        dr.rounded_rectangle((x0, y0, x0 + bw, y0 + 58), radius=4, fill=(8, 16, 14, 182))
+        dr.rectangle((x0, y0, x0 + 4, y0 + 58), fill=(168, 224, 164, 235))
+        draw_tracked(dr, (x0 + 16, y0 + 8), tag, ft, (168, 224, 164, 245), tracking=2)
+        draw_tracked(dr, (x0 + 16, y0 + 25), text, fx, (238, 245, 232, 252), tracking=2)
     im.save(p)
     return p
 
@@ -180,9 +189,9 @@ OV_POST1  = make_corner_bug('bug_stats1', 'LAST LIGHT RADIO', '26 ORIGINAL SONGS
 OV_POST2  = make_corner_bug('bug_stats2', '24-HOUR BROADCAST', 'NEARLY 4 HOURS BEFORE IT REPEATS')
 OV_POST3  = make_corner_bug('bug_stats3', 'ORIGINAL SERIES', '4 IN-WORLD ADS  |  3-PART MYSTERY')
 
-BUG_DUCK   = make_corner_bug('bug_duck',   'NOW PLAYING  |  101.7 FM', '"DUCK, COVER & FIGHT!"')
-BUG_BLAMCO = make_corner_bug('bug_blamco', 'IN-WORLD AD  |  101.7 FM', 'BLAMCO JINGLE')
-BUG_DEVIL  = make_corner_bug('bug_devil',  'NOW PLAYING  |  101.7 FM', '"THE DEVIL WON\'T TAKE ME HOME"')
+BUG_DUCK   = make_corner_bug('bug_duck',   'NOW PLAYING  |  101.7 FM', '"DUCK, COVER & FIGHT!"', align='right')
+BUG_BLAMCO = make_corner_bug('bug_blamco', 'IN-WORLD AD  |  101.7 FM', 'BLAMCO JINGLE', align='right')
+BUG_DEVIL  = make_corner_bug('bug_devil',  'NOW PLAYING  |  101.7 FM', '"THE DEVIL WON\'T TAKE ME HOME"', align='right')
 
 CAP_KV     = make_caption('cap_kit_open', 'KIT MERCER  |  101.7 FM', '"Good evening, friends. Wherever you happen to be tonight,', 'I appreciate the company."')
 CAP_RV1    = make_caption('cap_ruby_ed1', 'RUBY MERCER  |  LISTENER MAIL', '"If you\'ve got word of Eddie, get it to us here at Last Light."')

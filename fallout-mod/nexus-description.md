@@ -213,7 +213,7 @@ The first public release still needs a working travel route, an independent inst
 
 **Created by Aaron Marchant.** Original characters, writing, music concepts, station programming and island design for Last Light Radio.
 
-This project uses generative AI for writing, code, music and synthetic character voices. Music production includes Suno. Voice production includes Pocket TTS. A file-specific asset and permissions review is underway. Third-party music and game assets remain subject to their respective owners' rights.
+This project uses Suno Pro music, synthesized voices (including Pocket TTS), and AI-assisted build/code tools. A file-specific asset and permissions review is underway. Third-party music and game assets remain subject to their respective owners' rights.
 
 [Project repository and public listening sample](https://github.com/aaronmarchant96-max/last-light-radio)
 

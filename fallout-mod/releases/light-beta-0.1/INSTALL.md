@@ -48,4 +48,5 @@ Disable **Radio Dominion 101.7** if installed. `Last-Light-Mercer-0.1-island.zip
 - The skiff uses Point Lookout's fade-to-black / fade-in transitions with a 60-minute game-clock advance via `NVSE/Plugins/scripts/ln_LastLightFerry.txt` (underlying two-way `DOOR`/`XTEL` links still work without the script). No ticket gate yet.
 - Hosts path the dock, lighthouse, greenhouse, and shed, but there is no exterior yard navmesh yet between buildings.
 - The greenhouse and generator shed interiors are missing light templates.
-- Developed and verified on Linux Proton; **native Windows** testing and the independent 30-minute midnight walk remain pending.
+- Developed and verified on Linux / Steam Deck (Proton). The archives ship a self-contained Windows runtime (`python.exe` + `audio.dll` + `LastLight.dll`) for **native Windows PC** and **macOS Wine bottles** (CrossOver / Whisky / Porting Kit). Both native Windows and macOS Wine testing remain pending -- please report any SmartScreen/AV prompts or audio issues.
+- The independent 30-minute midnight walk check remains pending.

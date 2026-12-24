@@ -104,6 +104,10 @@ ISL_SWEEP_OBND = (-11500, -11500, -5700, 11500, 11500, 60)
 ISL_STATIC_BOAT = 0x0E000994
 ISL_FAKE_GARDEN_BEDS = (0x0E000DA8, 0x0E000DA9)  # weird low-poly GardenBed.nif boxes beside laundry/bicycle
 ISL_EXT_CONSOLES = (0x0E000906, 0x0E00090E)      # Console01STATIC behind shed facing east into turbine canopy
+ISL_YARD_CHAIRS = (                              # DLC04LawnChair01FURN faces local -Y; flip 180 deg toward table 0E000CCB
+    (0x0E000CCC, math.radians(270.0)),           # west chair (1846,944): 90 -> 270 deg (east toward table)
+    (0x0E000CCD, math.radians(90.0)),            # east chair (1994,944): 270 -> 90 deg (west toward table)
+)
 ISL_LIFE_RING = 0x0E000CD7                       # LLRNightLifeRing floating 11u south of RamshacklePoleSht01
 ISL_LIFE_RING_POS = (632.0, 2064.8, 320.0)       # seated flush against pole south face (Y=2066.4..2075.2) at chest height
 ISL_SHED_CELL = 0x0E000B6C
@@ -179,6 +183,7 @@ def load_exact(path, tags, wanted):
 
 # Last Light Island Pip-Boy World Map settings (matches build_worldmap.py 1:1!)
 # Covers cells X=-1..1 ([-4096..+8192]), Y=-1..1 ([-4096..+8192]) centered at (2048,2048).
+ISL_WRLD_NAME = "Mercer's Landing"
 ISL_MAP_ICON = 'llr\\Interface\\Worldmap\\LastLightWorldMap.dds'
 ISL_MAP_MNAM = (1024, 1024, -1, 1, 1, -1)
 ISL_MAP_ONAM = (1.0, 0.0, 0.0)
@@ -189,7 +194,9 @@ def patch_wrld_map(body):
     """Attach Pip-Boy World Map ICON/MNAM/ONAM/DATA to WRLD 0E000810 without touching other fields."""
     out = b''
     for tag, val in fields(body):
-        if tag in ('ICON', 'MNAM', 'ONAM', 'DATA'):
+        if tag in ('FULL', 'ICON', 'MNAM', 'ONAM', 'DATA'):
+            if tag == 'FULL':
+                out += sub(b'FULL', ISL_WRLD_NAME)
             continue
         out += sub(tag.encode('ascii'), val)
         if tag == 'DNAM':
@@ -240,7 +247,7 @@ def build(island_esp, ttw_esm=None):
     # NOTE: Do NOT override interior CELL records (0E000812 / 0E000B6C) here — an ESP overriding an interior CELL
     # with a temp GRUP 9 can drop LastLightIsland.esp's 299 temp walls/floors on existing interior saves!
     # Interior fixes (0E000A8E Disable, 0E000B5C SetAngle Z 180) live safely in NVSE InteriorFix.txt.
-    wanted_isl = {b.FID_DOOR, ISL_WRLD, ISL_PERSIST, ISL_STATIC_BOAT, *ISL_FAKE_GARDEN_BEDS, *ISL_EXT_CONSOLES, ISL_LIFE_RING}
+    wanted_isl = {b.FID_DOOR, ISL_WRLD, ISL_PERSIST, ISL_STATIC_BOAT, *ISL_FAKE_GARDEN_BEDS, *ISL_EXT_CONSOLES, *(fid for fid, _ in ISL_YARD_CHAIRS), ISL_LIFE_RING}
     isl_init = load_exact(island_esp, 'DOOR WRLD CELL REFR', wanted_isl)
     assert all(k in isl_init for k in wanted_isl), f'Missing island records: {wanted_isl - set(isl_init)}'
     boat_tag, boat_flg, boat_grp, boat_body = isl_init[ISL_STATIC_BOAT]
@@ -254,7 +261,7 @@ def build(island_esp, ttw_esm=None):
     door_group = group(
         b'DOOR', 0,
         make_door_base(door_tmpl, DOOR_TO_PL, 'LLRFerryToPointLookout', 'Skiff to Point Lookout')
-        + make_door_base(door_tmpl, DOOR_TO_ISLAND, 'LLRFerryToIsland', 'Skiff to Last Light Island')
+        + make_door_base(door_tmpl, DOOR_TO_ISLAND, 'LLRFerryToIsland', "Skiff to Mercer's Landing")
     )
     stat_group = group(
         b'STAT', 0,
@@ -312,6 +319,8 @@ def build(island_esp, ttw_esm=None):
         ext_needed.add(isl_init[gfid][2][-1][1])
     for cfid in ISL_EXT_CONSOLES:
         ext_needed.add(isl_init[cfid][2][-1][1])
+    for chfid, _ in ISL_YARD_CHAIRS:
+        ext_needed.add(isl_init[chfid][2][-1][1])
     ext_needed.add(isl_init[ISL_LIFE_RING][2][-1][1])
     ext_cells_info = load_exact(island_esp, 'WRLD CELL', ext_needed)
     assert ext_needed.issubset(ext_cells_info), f'Missing island cells: {ext_needed - set(ext_cells_info)}'
@@ -329,6 +338,9 @@ def build(island_esp, ttw_esm=None):
     for cfid in ISL_EXT_CONSOLES:
         ctag_e, cflg_e, cgrp_e, cbody_e = isl_init[cfid]
         add_temp(cgrp_e[-1][1], raw_record(ctag_e, cfid, cflg_e, set_ref_yaw(cbody_e, math.pi)))
+    for chfid, chyaw in ISL_YARD_CHAIRS:
+        chtag, chflg, chgrp, chbody = isl_init[chfid]
+        add_temp(chgrp[-1][1], raw_record(chtag, chfid, chflg, set_ref_yaw(chbody, chyaw)))
     ltag, lflg, lgrp, lbody = isl_init[ISL_LIFE_RING]
     add_temp(lgrp[-1][1], raw_record(ltag, ISL_LIFE_RING, lflg, set_ref_transform(lbody, pos=ISL_LIFE_RING_POS, yaw_rad=0.0)))
     for item in shore_items:

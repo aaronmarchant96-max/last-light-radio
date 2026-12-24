@@ -39,7 +39,7 @@ TALK = {'0': [('ident',20,20,0,0,24,{}),('ad',16,16,0,0,24,{}),
 CADENCE = {'ident':(15,25),'feature':(8,16),'news':(20,35)}
 
 # Keep the original masters and Kit overlay intact for archival playback.
-RETIRED = {'0-30', '1-7', '0-12', '0-17', '0-alberta', '1-alberta'}  # Under Forgiving Skies, My Atomic Sweetheart, 0-17 stock ad montage, Raise One High Alberta (pending Kylar replacement)
+RETIRED = {'0-30', '1-7', '0-12', '0-17', '0-alberta', '1-alberta'}  # Under Forgiving Skies, My Atomic Sweetheart, 0-17 stock ad montage, Raise One High Alberta (replaced by Wind Coming Off the Ridge)
 
 def catalogue():
     clips = {}
@@ -219,6 +219,7 @@ def catalogue():
     songs = ROOT / 'December18'
     for folder, name, title, performer in (
         (ROOT/'Kylar', 'stanley', 'Bring Stanley Home', 'Kylar Kennedy'),
+        (ROOT/'Kylar', 'ridge', 'Wind Coming Off the Ridge', 'Kylar Kennedy'),
         (songs, 'wind', "Don't Answer the Wind", 'Lindon Kelly with Debbie Miller'),
         (songs, 'sun', 'Somewhere the Sun Still Shines', 'The Velvet Valentines'),
     ):

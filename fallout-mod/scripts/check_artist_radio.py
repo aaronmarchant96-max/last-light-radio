@@ -3,7 +3,7 @@ from pathlib import Path
 from unittest.mock import Mock
 c=d.catalogue()
 d.frank_radio.register(c,d.ROOT/'Frank')
-assert len(c)==200
+assert len(c)==202
 assert all(Path(x.get('source',d.play.tracks[x['key']])).exists() for x in c.values())
 for west in (False,True):
  ctx={'_western':west,'_tuned':True}

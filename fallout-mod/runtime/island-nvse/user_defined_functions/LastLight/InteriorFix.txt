@@ -3,17 +3,14 @@
 ; walls/floors on existing interior saves in FNV).
 ;   1. Disable floating ClothesHanger (00000A8E) next to studio elevator gate (00000812).
 ;   2. Rotate Generator Shed Console01STATIC (00000B5C) to yaw 180 deg west (00000B6C).
-;   3. Rotate outdoor yard lawn chairs (00000CCC, 00000CCD) 180 deg to face the coffee table (00000810).
+;   (Outdoor yard lawn chairs 00000CCC/00000CCD are overridden directly in LLRIslandFerry.esp.)
 ref rCell
 ref rLHCell
 ref rShedCell
 ref rHanger
 ref rConsole
 ref rPLWorld
-ref rIslandWorld
 ref rCurWorld
-ref rChairW
-ref rChairE
 float fAng
 begin function {}
     let rPLWorld := GetFormFromMod "PointLookout.esm" "00000802"
@@ -22,23 +19,6 @@ begin function {}
         if eval rPLWorld && rCurWorld && (rCurWorld != rPLWorld)
             Console "ToggleGrass"
             Player.AuxVarSetFlt "*LLRGrassOff" 0
-        endif
-    endif
-    let rIslandWorld := GetFormFromMod "LastLightIsland.esp" "00000810"
-    if eval rIslandWorld && rCurWorld && (rCurWorld == rIslandWorld)
-        let rChairW := GetFormFromMod "LastLightIsland.esp" "00000CCC"
-        if eval rChairW
-            let fAng := rChairW.GetAngle Z
-            if eval (fAng < 269) || (fAng > 271)
-                rChairW.SetAngle Z 270
-            endif
-        endif
-        let rChairE := GetFormFromMod "LastLightIsland.esp" "00000CCD"
-        if eval rChairE
-            let fAng := rChairE.GetAngle Z
-            if eval (fAng < 89) || (fAng > 91)
-                rChairE.SetAngle Z 90
-            endif
         endif
     endif
     let rCell := Player.GetParentCell
